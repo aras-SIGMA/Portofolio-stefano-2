@@ -1,0 +1,350 @@
+[
+  {
+    "key": "nav.home",
+    "group": "nav",
+    "id_text": "Home",
+    "en_text": "Home"
+  },
+  {
+    "key": "nav.about",
+    "group": "nav",
+    "id_text": "About",
+    "en_text": "About"
+  },
+  {
+    "key": "nav.projects",
+    "group": "nav",
+    "id_text": "Projects",
+    "en_text": "Projects"
+  },
+  {
+    "key": "nav.skills",
+    "group": "nav",
+    "id_text": "Skills",
+    "en_text": "Skills"
+  },
+  {
+    "key": "nav.certifications",
+    "group": "nav",
+    "id_text": "Certification",
+    "en_text": "Certification"
+  },
+  {
+    "key": "nav.github",
+    "group": "nav",
+    "id_text": "GitHub",
+    "en_text": "GitHub"
+  },
+  {
+    "key": "nav.contact",
+    "group": "nav",
+    "id_text": "Contact",
+    "en_text": "Contact"
+  },
+  {
+    "key": "nav.openMenu",
+    "group": "nav",
+    "id_text": "Buka menu",
+    "en_text": "Open menu"
+  },
+  {
+    "key": "nav.toggleLang",
+    "group": "nav",
+    "id_text": "Ganti bahasa ke Inggris",
+    "en_text": "Switch language to Indonesian"
+  },
+  {
+    "key": "hero.badge",
+    "group": "hero",
+    "id_text": "Terbuka untuk Bekerja",
+    "en_text": "Open to Work"
+  },
+  {
+    "key": "hero.tagline",
+    "group": "hero",
+    "id_text": "Siswa RPL yang membangun produk web & mobile — dari ide, desain, sampai deploy.",
+    "en_text": "A software engineering student building web & mobile products — from idea, design, to deployment."
+  },
+  {
+    "key": "hero.viewProjects",
+    "group": "hero",
+    "id_text": "Lihat Project",
+    "en_text": "View Projects"
+  },
+  {
+    "key": "hero.contactMe",
+    "group": "hero",
+    "id_text": "Hubungi Saya",
+    "en_text": "Contact Me"
+  },
+  {
+    "key": "about.title",
+    "group": "about",
+    "id_text": "Tentang Saya",
+    "en_text": "About Me"
+  },
+  {
+    "key": "about.p1",
+    "group": "about",
+    "id_text": "Halo, saya Stefano — siswa Rekayasa Perangkat Lunak dari Depok. Saya suka mengubah ide menjadi aplikasi yang benar-benar bisa dipakai, dari web hingga mobile.",
+    "en_text": "Hi, I'm Stefano — a software engineering student from Depok. I love turning ideas into applications people can actually use, from web to mobile."
+  },
+  {
+    "key": "about.p2",
+    "group": "about",
+    "id_text": "Saya fokus di frontend (React, Flutter) namun juga membangun backend sendiri (Node.js/Express) untuk project pribadi. Saat ini saya sedang mencari kesempatan magang untuk belajar langsung di lingkungan industri, berkontribusi pada produk nyata, dan mempercepat pertumbuhan saya sebagai developer.",
+    "en_text": "I focus on frontend (React, Flutter) while also building my own backends (Node.js/Express) for personal projects. Right now I'm looking for an internship to learn directly in a real industry environment, contribute to real products, and accelerate my growth as a developer."
+  },
+  {
+    "key": "about.name",
+    "group": "about",
+    "id_text": "Nama",
+    "en_text": "Name"
+  },
+  {
+    "key": "about.location",
+    "group": "about",
+    "id_text": "Lokasi",
+    "en_text": "Location"
+  },
+  {
+    "key": "about.status",
+    "group": "about",
+    "id_text": "Status",
+    "en_text": "Status"
+  },
+  {
+    "key": "about.focus",
+    "group": "about",
+    "id_text": "Fokus",
+    "en_text": "Focus"
+  },
+  {
+    "key": "about.focusValue",
+    "group": "about",
+    "id_text": "Web · Mobile · Full-stack",
+    "en_text": "Web · Mobile · Full-stack"
+  },
+  {
+    "key": "projects.title",
+    "group": "projects",
+    "id_text": "Project & Karya",
+    "en_text": "Projects & Work"
+  },
+  {
+    "key": "projects.subtitle",
+    "group": "projects",
+    "id_text": "Project pribadi dan eksperimen — geser untuk melihat semua karya.",
+    "en_text": "Personal projects and experiments — swipe to see all of my work."
+  },
+  {
+    "key": "projects.featured",
+    "group": "projects",
+    "id_text": "Featured",
+    "en_text": "Featured"
+  },
+  {
+    "key": "projects.demo",
+    "group": "projects",
+    "id_text": "Demo",
+    "en_text": "Demo"
+  },
+  {
+    "key": "projects.repo",
+    "group": "projects",
+    "id_text": "Repo",
+    "en_text": "Repo"
+  },
+  {
+    "key": "projects.scrollLeft",
+    "group": "projects",
+    "id_text": "Geser ke kiri",
+    "en_text": "Scroll left"
+  },
+  {
+    "key": "projects.scrollRight",
+    "group": "projects",
+    "id_text": "Geser ke kanan",
+    "en_text": "Scroll right"
+  },
+  {
+    "key": "projects.fallbackDesc",
+    "group": "projects",
+    "id_text": "Project pribadi — lihat repo untuk detail.",
+    "en_text": "Personal project — see the repo for details."
+  },
+  {
+    "key": "projects.otherLang",
+    "group": "projects",
+    "id_text": "Lainnya",
+    "en_text": "Other"
+  },
+  {
+    "key": "skills.title",
+    "group": "skills",
+    "id_text": "Keahlian",
+    "en_text": "Skills"
+  },
+  {
+    "key": "skills.frontend",
+    "group": "skills",
+    "id_text": "Frontend",
+    "en_text": "Frontend"
+  },
+  {
+    "key": "skills.mobile",
+    "group": "skills",
+    "id_text": "Mobile",
+    "en_text": "Mobile"
+  },
+  {
+    "key": "skills.backend",
+    "group": "skills",
+    "id_text": "Backend",
+    "en_text": "Backend"
+  },
+  {
+    "key": "skills.other",
+    "group": "skills",
+    "id_text": "Bahasa & Lainnya",
+    "en_text": "Languages & Others"
+  },
+  {
+    "key": "certs.title",
+    "group": "certs",
+    "id_text": "Sertifikasi & Training",
+    "en_text": "Certifications & Training"
+  },
+  {
+    "key": "certs.subtitle",
+    "group": "certs",
+    "id_text": "Semua sertifikat dikelompokkan per kategori. Arahkan kursor untuk membuka map, klik untuk melihat isinya, lalu klik salah satu sertifikat untuk memverifikasi di Dicoding.",
+    "en_text": "All certificates are grouped by category. Hover to open the folder, click to view its contents, then click a certificate to verify it on Dicoding."
+  },
+  {
+    "key": "certs.verify",
+    "group": "certs",
+    "id_text": "verifikasi",
+    "en_text": "verify"
+  },
+  {
+    "key": "github.title",
+    "group": "github",
+    "id_text": "Kontribusi & Statistik",
+    "en_text": "Contributions & Stats"
+  },
+  {
+    "key": "github.repos",
+    "group": "github",
+    "id_text": "Public Repos",
+    "en_text": "Public Repos"
+  },
+  {
+    "key": "github.followers",
+    "group": "github",
+    "id_text": "Followers",
+    "en_text": "Followers"
+  },
+  {
+    "key": "github.focus",
+    "group": "github",
+    "id_text": "Fokus",
+    "en_text": "Focus"
+  },
+  {
+    "key": "github.status",
+    "group": "github",
+    "id_text": "Status",
+    "en_text": "Status"
+  },
+  {
+    "key": "github.focusValue",
+    "group": "github",
+    "id_text": "Web & Mobile",
+    "en_text": "Web & Mobile"
+  },
+  {
+    "key": "github.statusValue",
+    "group": "github",
+    "id_text": "Terbuka untuk Bekerja",
+    "en_text": "Open to Work"
+  },
+  {
+    "key": "github.lastYear",
+    "group": "github",
+    "id_text": "kontribusi setahun terakhir",
+    "en_text": "contributions in the last year"
+  },
+  {
+    "key": "github.sample",
+    "group": "github",
+    "id_text": "contoh data — menunggu GitHub",
+    "en_text": "sample data — waiting for GitHub"
+  },
+  {
+    "key": "contact.title",
+    "group": "contact",
+    "id_text": "Mari Terhubung",
+    "en_text": "Let's Connect"
+  },
+  {
+    "key": "contact.subtitle",
+    "group": "contact",
+    "id_text": "Terbuka untuk kesempatan magang, kolaborasi project, atau sekadar diskusi seputar web & mobile development.",
+    "en_text": "Open to internship opportunities, project collaboration, or just a chat about web & mobile development."
+  },
+  {
+    "key": "footer.work",
+    "group": "footer",
+    "id_text": "Work",
+    "en_text": "Work"
+  },
+  {
+    "key": "footer.social",
+    "group": "footer",
+    "id_text": "Social",
+    "en_text": "Social"
+  },
+  {
+    "key": "footer.contact",
+    "group": "footer",
+    "id_text": "Contact",
+    "en_text": "Contact"
+  },
+  {
+    "key": "footer.backToTop",
+    "group": "footer",
+    "id_text": "Back to top ↑",
+    "en_text": "Back to top ↑"
+  },
+  {
+    "key": "loader.aria",
+    "group": "loader",
+    "id_text": "Memuat portofolio",
+    "en_text": "Loading portfolio"
+  },
+  {
+    "key": "theme.disableDark",
+    "group": "theme",
+    "id_text": "Matikan dark mode",
+    "en_text": "Turn off dark mode"
+  },
+  {
+    "key": "theme.enableDark",
+    "group": "theme",
+    "id_text": "Aktifkan dark mode",
+    "en_text": "Turn on dark mode"
+  },
+  {
+    "key": "profile.statusFull",
+    "group": "profile",
+    "id_text": "Siswa Rekayasa Perangkat Lunak · Terbuka untuk Bekerja",
+    "en_text": "Software Engineering Student · Open to Work"
+  },
+  {
+    "key": "profile.statusShort",
+    "group": "profile",
+    "id_text": "Terbuka untuk Bekerja",
+    "en_text": "Open to Work"
+  }
+]
