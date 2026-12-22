@@ -1,7 +1,4 @@
-export type CertificationCategory =
-  | "Data & AI"
-  | "Software Engineering"
-  | "Professional Skills";
+export type CertificationCategory = string;
 
 export interface Certification {
   title: string;
@@ -10,6 +7,7 @@ export interface Certification {
   category: CertificationCategory;
   link?: string;
   image?: string;
+  sort_order?: number;
 }
 
 /** Data asli — diekstrak dari sertifikat Dicoding milik Stefano. */

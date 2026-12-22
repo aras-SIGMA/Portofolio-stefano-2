@@ -17,6 +17,7 @@ class UploadedFileController extends Controller
 
         return Storage::disk('public')->response($path, null, [
             'Cache-Control' => 'public, max-age=31536000, immutable',
+            'Access-Control-Allow-Origin' => '*',
         ]);
     }
 }

@@ -5,11 +5,15 @@ import { safeHttpUrl } from "../lib/safeUrl";
 const GITHUB_USER = "aras-SIGMA";
 const FETCH_TIMEOUT_MS = 8000;
 
-export function useGithubRepos() {
+export function useGithubRepos({ enabled = true }: { enabled?: boolean } = {}) {
   const [projects, setProjects] = useState<Project[]>(fallbackProjects);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(enabled);
 
   useEffect(() => {
+    if (!enabled) {
+      setLoading(false);
+      return;
+    }
     let cancelled = false;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -86,7 +90,7 @@ export function useGithubRepos() {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, []);
+  }, [enabled]);
 
   return { projects, loading };
 }

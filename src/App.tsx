@@ -11,31 +11,35 @@ import Footer from "./components/Footer";
 import Loader from "./components/Loader";
 import { LangProvider } from "./i18n";
 
+import { ContentProvider } from "./context/ContentContext";
+
 export default function App() {
   // Halaman di-mount setelah loading screen selesai,
   // supaya entrance animation hero terpasang tepat saat tirai terangkat.
   const [ready, setReady] = useState(false);
 
   return (
-    <LangProvider>
-      <div className="min-h-screen scroll-smooth pt-16">
-        <Loader onDone={() => setReady(true)} />
-        {ready && (
-          <>
-            <Navbar />
-            <main>
-              <Hero />
-              <About />
-              <Projects />
-              <Skills />
-              <Certifications />
-              <GithubStats />
-              <Contact />
-            </main>
-            <Footer />
-          </>
-        )}
-      </div>
-    </LangProvider>
+    <ContentProvider>
+      <LangProvider>
+        <div className="min-h-screen scroll-smooth pt-16">
+          <Loader onDone={() => setReady(true)} />
+          {ready && (
+            <>
+              <Navbar />
+              <main>
+                <Hero />
+                <About />
+                <Projects />
+                <Skills />
+                <Certifications />
+                <GithubStats />
+                <Contact />
+              </main>
+              <Footer />
+            </>
+          )}
+        </div>
+      </LangProvider>
+    </ContentProvider>
   );
 }
