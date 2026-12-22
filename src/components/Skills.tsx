@@ -20,7 +20,7 @@ import {
   TerminalIcon,
   Typescript01Icon,
 } from "@hugeicons/core-free-icons";
-import { skillGroups } from "../data/skills";
+import { useContent } from "../context/ContentContext";
 import { useI18n, type TKey } from "../i18n";
 import LangTitle from "./LangTitle";
 import { Reveal } from "./motion/Reveal";
@@ -55,6 +55,7 @@ const categoryKeys: Record<string, TKey> = {
 
 export default function Skills() {
   const { t } = useI18n();
+  const { skills: skillGroups } = useContent();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -97,7 +98,9 @@ export default function Skills() {
               className="rounded-2xl border border-surface-border bg-surface-card p-5 sm:p-6"
             >
               <h3 className="font-display text-base font-semibold">
-                {t(categoryKeys[group.category] ?? "skills.other")}
+                {categoryKeys[group.category]
+                  ? t(categoryKeys[group.category])
+                  : group.category}
               </h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {group.skills.map((skill) => (

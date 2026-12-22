@@ -45,12 +45,13 @@ Vercel build tetap dari root; `admin/` dikecualikan lewat `.vercelignore`.
 - [x] UI admin desktop: sidebar + halaman Profil, Projects, Skills, Sertifikasi, Copy i18n (modal form, filter grup/cari, upload gambar).
 - Verifikasi: `AdminCrudTest` lulus (CRUD, validasi URL `javascript:`/`ftp:` ditolak, upload non-gambar ditolak, path traversal 404).
 
-### Phase 3 — Integrasi Portofolio (berikutnya)
-- `GET /api/content` (publik, sudah ada) → semua konten dalam bentuk yang sama dengan `src/data/*` + `copy`.
-- Hook `useContent` di portofolio: fetch API VPS (env `VITE_API_URL`), cache di localStorage, fallback ke data statis kalau gagal.
-- Update `vercel.json` CSP `connect-src`/`img-src` untuk domain API.
-- Uji dulu 1 modul (Project) sebelum semua modul dipindah.
-- Verifikasi: tambah project di admin → muncul di portofolio tanpa rebuild; API mati → web tetap tampil dari fallback.
+### Phase 3 — Integrasi Portofolio (selesai)
+- [x] `GET /api/content` (publik) → semua konten dalam bentuk yang sama dengan `src/data/*` + `copy`, dengan header CORS & cache 60 detik.
+- [x] `ContentProvider` / `useContent` di portofolio: fetch API VPS (env `VITE_API_URL`), cache localStorage 5 menit, validasi & normalisasi payload, fallback ke data statis kalau gagal.
+- [x] Semua 5 modul + copy i18n membaca `useContent`: Profil, Project, Skill, Sertifikasi, Copy ID/EN.
+- [x] Update `vercel.json` CSP `connect-src`/`img-src` untuk domain API, dan `.env.example` root berisi `VITE_API_URL`.
+- [x] Uji vertical slice Project dulu, lalu dipindah semua modul.
+- Verifikasi: tambah project di admin → muncul di portofolio tanpa rebuild; API mati + cache dibersihkan → web tetap tampil dari fallback tanpa error UI.
 
 ## Cara Menjalankan Lokal (admin)
 1. `cd admin`

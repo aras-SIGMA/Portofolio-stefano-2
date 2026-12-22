@@ -1,9 +1,10 @@
-import { profile } from "../data/profile";
+import { useContent } from "../context/ContentContext";
 import { useI18n } from "../i18n";
 import LangTitle from "./LangTitle";
 import { Reveal, RevealItem, RevealStagger } from "./motion/Reveal";
 
 export default function About() {
+  const { profile } = useContent();
   const { lang, t } = useI18n();
   const paragraphs = lang === "en" ? [t("about.p1"), t("about.p2")] : profile.about;
 

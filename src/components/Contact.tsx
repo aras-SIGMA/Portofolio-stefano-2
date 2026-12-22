@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
-import { profile } from "../data/profile";
+import { useContent } from "../context/ContentContext";
 import { useI18n } from "../i18n";
 import LangTitle from "./LangTitle";
 import { Reveal, RevealItem, RevealStagger } from "./motion/Reveal";
 
 export default function Contact() {
+  const { profile } = useContent();
   const { t } = useI18n();
   const channels = [
     { label: "Email", value: profile.email, href: `mailto:${profile.email}` },

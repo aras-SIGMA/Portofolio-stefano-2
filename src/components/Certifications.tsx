@@ -1,6 +1,6 @@
 import { useMemo, useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { certifications, type CertificationCategory } from "../data/certifications";
+import { useContent, resolveMediaUrl } from "../context/ContentContext";
 import { useI18n } from "../i18n";
 import { useIsDark } from "../hooks/useIsDark";
 import { useIsMobile } from "../hooks/useIsMobile";
@@ -16,7 +16,7 @@ const certImages = import.meta.glob("../assets/sertifikat_*.webp", {
 const certImage = (file?: string) =>
   file ? certImages[`../assets/${file}`] : undefined;
 
-const CATEGORIES: CertificationCategory[] = [
+const BASE_CATEGORIES = [
   "Data & AI",
   "Software Engineering",
   "Professional Skills",
@@ -28,11 +28,12 @@ function CategoryFolder({
   index,
   folderWidth,
 }: {
-  category: CertificationCategory;
+  category: string;
   index: number;
   folderWidth: number;
 }) {
   const isDark = useIsDark();
+  const { certifications } = useContent();
   const items = useMemo(
     () =>
       certifications
@@ -40,10 +41,10 @@ function CategoryFolder({
         .map<FolderFile>((c) => ({
           name: c.title,
           meta: `${c.issuer} · ${c.year}`,
-          image: certImage(c.image),
+          image: certImage(c.image) ?? resolveMediaUrl(c.image),
           href: c.link,
         })),
-    [category],
+    [category, certifications],
   );
 
   const art = (["glacier", "dusk", "verdant"] as const)[index % 3];
@@ -64,6 +65,7 @@ function CategoryFolder({
 
 export default function Certifications() {
   const { t } = useI18n();
+  const { certifications } = useContent();
   const isMobile = useIsMobile();
   const ref = useRef<HTMLElement>(null);
   // Progress line timeline: tumbuh mengikuti scroll
@@ -72,6 +74,15 @@ export default function Certifications() {
     offset: ["start 70%", "end 60%"],
   });
   const lineScale = useSpring(scrollYProgress, { stiffness: 90, damping: 25 });
+
+  // Kategori mengikuti data dari admin; urutan dasar dipertahankan, kategori baru ditambahkan di akhir.
+  const categories = useMemo(() => {
+    const present = new Set(certifications.map((c) => c.category).filter(Boolean));
+    return [
+      ...BASE_CATEGORIES.filter((c) => present.has(c)),
+      ...Array.from(present).filter((c) => !BASE_CATEGORIES.includes(c)),
+    ];
+  }, [certifications]);
 
   return (
     <section ref={ref} id="certifications" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
@@ -96,7 +107,7 @@ export default function Certifications() {
         />
 
         <div className="flex flex-wrap items-end justify-center gap-x-10 gap-y-10 py-4 sm:gap-y-16 sm:py-6">
-          {CATEGORIES.map((category, i) => (
+          {categories.map((category, i) => (
             <motion.div
               key={category}
               initial={{ opacity: 0, y: 24 }}

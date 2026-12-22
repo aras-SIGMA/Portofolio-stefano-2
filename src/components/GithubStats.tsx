@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { profile } from "../data/profile";
+import { useContent } from "../context/ContentContext";
 import { useI18n } from "../i18n";
 import LangTitle from "./LangTitle";
 import { Reveal, RevealItem, RevealStagger } from "./motion/Reveal";
@@ -7,6 +7,7 @@ import { useGithubActivity } from "../hooks/useGithubActivity";
 import ActivityHeatmap from "./ui/activity-heatmap";
 
 export default function GithubStats() {
+  const { profile } = useContent();
   const { t } = useI18n();
   const { data, live } = useGithubActivity(profile.username);
   const [counts, setCounts] = useState({ repos: "22", followers: "9" });
