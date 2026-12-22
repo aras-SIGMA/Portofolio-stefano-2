@@ -53,15 +53,20 @@ Vercel build tetap dari root; `admin/` dikecualikan lewat `.vercelignore`.
 - [x] Uji vertical slice Project dulu, lalu dipindah semua modul.
 - Verifikasi: tambah project di admin → muncul di portofolio tanpa rebuild; API mati + cache dibersihkan → web tetap tampil dari fallback tanpa error UI.
 
-## Cara Menjalankan Lokal (admin)
-1. `cd admin`
-2. `php artisan migrate:fresh --seed` (sekali, atau setelah ubah seeder)
-3. Terminal A: `php artisan serve --host=127.0.0.1 --port=8000`
-4. Terminal B: `npm run dev` → buka `http://localhost:5173`
-5. Login pakai `ADMIN_EMAIL` / `ADMIN_PASSWORD` dari `admin/.env` (default lokal: `admin@local.test` / `admin12345`).
-6. Build produksi: `npm run build` (aset ke `admin/public/build`).
+## Cara Menjalankan Lokal (admin + portofolio terhubung)
+1. `cd admin` lalu `php artisan migrate:fresh --seed` (sekali, atau setelah ubah seeder).
+2. Terminal A (`admin/`): `php artisan serve --host=127.0.0.1 --port=8000` → API + admin SPA di `http://127.0.0.1:8000`.
+3. Terminal B (`admin/`, opsional untuk hot reload UI admin): `npm run dev` → `http://localhost:5173`.
+4. Di root, buat `.env.local` berisi `VITE_API_URL=http://127.0.0.1:8000` (sudah ada di mesin lokal; berkas ini gitignored).
+5. Terminal C (root): `npm run dev:local` → portofolio di `http://127.0.0.1:5175`, langsung memakai konten dari admin.
+6. Login admin pakai `ADMIN_EMAIL` / `ADMIN_PASSWORD` dari `admin/.env` (default lokal: `admin@local.test` / `admin12345`).
+7. Opsional, agar scheduler (`analytics:prune`, `reports:monthly`) berjalan saat mode lokal: Terminal D (`admin/`) `php artisan schedule:work`.
+8. Build produksi: `npm run build` di root (portofolio) dan di `admin/` (aset ke `admin/public/build`).
 
-Catatan: `SANCTUM_STATEFUL_DOMAINS` di `.env` produksi wajib berisi domain admin VPS (mis. `admin.domainkamu.com`), dan `APP_URL` sesuai domain HTTPS.
+Catatan:
+- Tanpa `.env.local` / `VITE_API_URL` kosong, portofolio otomatis memakai `src/data/*` + GitHub live (mode statis tanpa admin).
+- Port 5175 dipilih agar tidak bentrok dengan Vite admin di 5173.
+- Saat nanti pindah ke VPS: `SANCTUM_STATEFUL_DOMAINS` wajib berisi domain admin VPS dan `APP_URL` sesuai HTTPS; ganti `VITE_API_URL` di lingkungan Vercel ke domain tersebut.
 
 ### Phase 4 — Analitik + Alert (selesai)
 - [x] Tabel `analytics_events` (`pageview` | `click` | `fallback`), `error_logs` (deduplikasi error terbuka + `occurrences`), dan `settings` (`analytics_retention_days`, default 90).
@@ -78,10 +83,10 @@ Catatan: `SANCTUM_STATEFUL_DOMAINS` di `.env` produksi wajib berisi domain admin
 - [x] Halaman Laporan di admin: pilih bulan, buat/perbarui laporan, lihat Markdown, unduh `.md` dan `.csv`.
 - Verifikasi: `php artisan test` — 24 tes / 190 assertion lulus; E2E browser: laporan 2026-11 dibuat, tampil, dan unduhan `.md`/`.csv` terkonfirmasi.
 
-### Phase 6 — Deploy VPS
-- Dokumentasi setup VPS: PHP-FPM, Caddy/Nginx + HTTPS, `.env`, `php artisan migrate --seed`, queue/cron scheduler, backup SQLite + uploads.
-- `.vercelignore` di root; `.env.example` di admin & root.
-- Verifikasi checklist: login dari domain VPS, konten tampil di Vercel, laporan & alert jalan.
+### Phase 6 — Deploy VPS (ditunda)
+- Dipakai di **mode lokal dulu** sampai domain admin VPS dibeli.
+- Saat siap: dokumentasi setup VPS (PHP-FPM, Caddy/Nginx + HTTPS, `.env`, `php artisan migrate --seed`, cron scheduler, backup SQLite + uploads).
+- Verifikasi checklist saat itu: login dari domain VPS, konten tampil di Vercel, laporan & alert jalan.
 
 ## Keputusan Teknis
 - **Auth**: Sanctum cookie SPA (same-origin), satu akun admin, tanpa RBAC/2FA dulu.
