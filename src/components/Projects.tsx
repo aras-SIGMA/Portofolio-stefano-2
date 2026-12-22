@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useGithubRepos } from "../hooks/useGithubRepos";
 import { resolveMediaUrl, useContent } from "../context/ContentContext";
+import { track } from "../lib/telemetry";
 import { useI18n } from "../i18n";
 import LangTitle from "./LangTitle";
 import { Reveal } from "./motion/Reveal";
@@ -56,6 +57,7 @@ export default function Projects() {
             <motion.a
               key={p.repo || `${p.name}-${i}`}
               href={p.repo || p.demo || "#projects"}
+              onClick={() => track("click", `project:${p.name}`)}
               target="_blank"
               rel="noreferrer"
               initial={{ opacity: 0, y: 24 }}

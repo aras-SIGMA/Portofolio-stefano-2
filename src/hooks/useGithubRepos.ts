@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { fallbackProjects, type Project } from "../data/projects";
 import { safeHttpUrl } from "../lib/safeUrl";
+import { track } from "../lib/telemetry";
 
 const GITHUB_USER = "aras-SIGMA";
 const FETCH_TIMEOUT_MS = 8000;
@@ -78,6 +79,7 @@ export function useGithubRepos({ enabled = true }: { enabled?: boolean } = {}) {
         if (!cancelled) {
           setProjects(fallbackProjects);
           setLoading(false);
+          track("fallback", "github_repos");
         }
       } finally {
         window.clearTimeout(timer);

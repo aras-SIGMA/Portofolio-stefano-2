@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useContent } from "../context/ContentContext";
+import { track } from "../lib/telemetry";
 import { useI18n } from "../i18n";
 import LangTitle from "./LangTitle";
 import { Reveal, RevealItem, RevealStagger } from "./motion/Reveal";
@@ -33,6 +34,7 @@ export default function Contact() {
           <RevealItem key={c.label}>
             <motion.a
               href={c.href}
+              onClick={() => track("click", `contact:${c.label}`)}
               target={c.href.startsWith("mailto") ? undefined : "_blank"}
               rel="noreferrer"
               whileHover={{ y: -4 }}

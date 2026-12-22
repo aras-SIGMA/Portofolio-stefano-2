@@ -12,11 +12,13 @@ import Loader from "./components/Loader";
 import { LangProvider } from "./i18n";
 
 import { ContentProvider } from "./context/ContentContext";
+import { useTelemetry } from "./hooks/useTelemetry";
 
 export default function App() {
   // Halaman di-mount setelah loading screen selesai,
   // supaya entrance animation hero terpasang tepat saat tirai terangkat.
   const [ready, setReady] = useState(false);
+  useTelemetry();
 
   return (
     <ContentProvider>

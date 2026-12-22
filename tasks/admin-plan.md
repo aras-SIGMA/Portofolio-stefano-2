@@ -63,12 +63,13 @@ Vercel build tetap dari root; `admin/` dikecualikan lewat `.vercelignore`.
 
 Catatan: `SANCTUM_STATEFUL_DOMAINS` di `.env` produksi wajib berisi domain admin VPS (mis. `admin.domainkamu.com`), dan `APP_URL` sesuai domain HTTPS.
 
-### Phase 4 — Analitik + Alert (Laravel)
-- Tabel `analytics_events` (pageview + custom click) & `error_logs` + `settings` kecil.
-- `POST /api/track` (publik, rate-limited, validasi ketat), tracker ringan di portofolio (`sendBeacon`).
-- `POST /api/errors` + health check `GET /api/health`; scheduler agregasi + pruning event lama.
-- Dashboard admin: ringkasan traffic, klik per project/kontak, daftar error terbaru, status API/GitHub fallback.
-- Verifikasi: klik project tercatat di dashboard; error sengaja dipicu → masuk daftar error.
+### Phase 4 — Analitik + Alert (selesai)
+- [x] Tabel `analytics_events` (`pageview` | `click` | `fallback`), `error_logs` (deduplikasi error terbuka + `occurrences`), dan `settings` (`analytics_retention_days`, default 90).
+- [x] Endpoint publik: `POST /api/track` (rate limit 120/menit, validasi & sanitasi ketat), `POST /api/errors` (30/menit), `GET /api/health`, dengan CORS preflight via `admin/config/cors.php`.
+- [x] Tracker ringan di portofolio (`src/lib/telemetry.ts` + `useTelemetry`): `fetch` `keepalive` + `credentials: omit` (kompatibel dengan `Access-Control-Allow-Origin: *`), pageview per hash, klik project & kontak, event fallback, serta tangkap `error`/`unhandledrejection`.
+- [x] Agregasi ringkasan via query SQL saat baca + command `analytics:prune` terjadwal harian (pruning event lama & error selesai).
+- [x] Dashboard admin: ringkasan 7/30/90 hari, grafik aktivitas, klik teratas, halaman teratas, fallback aktif, status API, dan daftar error dengan aksi "Tandai selesai". Alert error ke dashboard saja (sesuai keputusan).
+- Verifikasi: `php artisan test` — 20 tes / 145 assertion lulus; E2E browser: klik project & kontak tercatat, error sengaja dipicu masuk daftar error dan bisa ditandai selesai.
 
 ### Phase 5 — Laporan Bulanan
 - Command Laravel `reports:monthly` (scheduler tanggal 1) → ringkasan bulan sebelumnya disimpan di `monthly_reports`.

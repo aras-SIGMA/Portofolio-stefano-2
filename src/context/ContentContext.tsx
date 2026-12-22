@@ -4,6 +4,10 @@ import { fallbackProjects, type Project } from "../data/projects";
 import { skillGroups as fallbackSkills, type SkillGroup } from "../data/skills";
 import { certifications as fallbackCertifications, type Certification } from "../data/certifications";
 import { safeHttpUrl } from "../lib/safeUrl";
+import { API_BASE } from "../lib/apiBase";
+import { reportError, track } from "../lib/telemetry";
+
+export { API_BASE };
 
 export type ProfileData = typeof fallbackProfile;
 export type RemoteCopy = { id: Record<string, string>; en: Record<string, string> };
@@ -18,10 +22,6 @@ export type ContentValue = {
   source: ContentSource;
   apiBase: string | null;
 };
-
-/** URL backend diisi lewat VITE_API_URL; kosong saat development lokal tanpa VPS. */
-export const API_BASE =
-  (import.meta.env.VITE_API_URL as string | undefined)?.trim().replace(/\/+$/, "") || null;
 
 const CACHE_KEY = "portfolio:content:v1";
 const CACHE_TTL_MS = 5 * 60 * 1000;
@@ -181,8 +181,15 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         if (!normalized) throw new Error("Invalid content payload");
         localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: normalized }));
         if (!cancelled) setValue({ ...normalized, source: "api", apiBase: API_BASE });
-      } catch {
+      } catch (error) {
         // Cache atau data statis tetap tampil; tidak ada error yang mengganggu pengunjung.
+        // Abort karena unmount (StrictMode dev) bukan error produksi.
+        if (!cancelled) {
+          track("fallback", "content_api");
+          reportError(
+            error instanceof Error ? `Content API: ${error.message}` : "Content API unavailable",
+          );
+        }
       } finally {
         window.clearTimeout(timer);
       }
