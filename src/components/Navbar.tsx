@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 import MobileNav from "./MobileNav";
 import { RandomLetterSwap } from "./ui/random-letter-swap";
-import { profile } from "../data/profile";
+import { useContent } from "../context/ContentContext";
 import { useI18n, type TKey } from "../i18n";
 
 const links: { href: string; key: TKey }[] = [
@@ -17,6 +17,7 @@ const links: { href: string; key: TKey }[] = [
 ];
 
 export default function Navbar() {
+  const { profile } = useContent();
   const { lang, setLang, t } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);

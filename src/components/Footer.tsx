@@ -1,10 +1,11 @@
 import HalftoneWordmarkFooter from "./ui/halftone-wordmark-footer";
-import { profile } from "../data/profile";
+import { useContent } from "../context/ContentContext";
 import { useI18n } from "../i18n";
 import { useIsDark } from "../hooks/useIsDark";
 import { useIsMobile } from "../hooks/useIsMobile";
 
 export default function Footer() {
+  const { profile } = useContent();
   const { t } = useI18n();
   const isDark = useIsDark();
   const isMobile = useIsMobile();

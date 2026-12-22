@@ -1,15 +1,20 @@
 import { useEffect, useState } from "react";
 import { fallbackProjects, type Project } from "../data/projects";
 import { safeHttpUrl } from "../lib/safeUrl";
+import { track } from "../lib/telemetry";
 
 const GITHUB_USER = "aras-SIGMA";
 const FETCH_TIMEOUT_MS = 8000;
 
-export function useGithubRepos() {
+export function useGithubRepos({ enabled = true }: { enabled?: boolean } = {}) {
   const [projects, setProjects] = useState<Project[]>(fallbackProjects);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(enabled);
 
   useEffect(() => {
+    if (!enabled) {
+      setLoading(false);
+      return;
+    }
     let cancelled = false;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -74,6 +79,7 @@ export function useGithubRepos() {
         if (!cancelled) {
           setProjects(fallbackProjects);
           setLoading(false);
+          track("fallback", "github_repos");
         }
       } finally {
         window.clearTimeout(timer);
@@ -86,7 +92,7 @@ export function useGithubRepos() {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, []);
+  }, [enabled]);
 
   return { projects, loading };
 }

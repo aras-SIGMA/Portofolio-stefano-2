@@ -6,6 +6,8 @@ import {
   type ReactNode,
 } from "react";
 
+import { useContent } from "./context/ContentContext";
+
 export type Lang = "id" | "en";
 
 const id = {
@@ -181,13 +183,14 @@ const LangCtx = createContext<{
 
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>(initialLang);
+  const { copy } = useContent();
 
   useEffect(() => {
     localStorage.setItem("lang", lang);
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const t = (k: TKey) => dict[lang][k];
+  const t = (k: TKey) => copy[lang][k] ?? dict[lang][k];
   return (
     <LangCtx.Provider value={{ lang, setLang, t }}>
       {children}

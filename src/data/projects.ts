@@ -5,6 +5,8 @@ export interface Project {
   demo?: string;
   repo: string;
   featured?: boolean;
+  thumbnail?: string | null;
+  sort_order?: number;
 }
 
 /** Fallback statis — dipakai jika GitHub API gagal / rate-limited. */

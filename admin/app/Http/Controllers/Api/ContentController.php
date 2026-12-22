@@ -34,6 +34,6 @@ class ContentController extends Controller
             'certifications' => Certification::query()->orderBy('sort_order')->orderBy('id')->get()->toArray(),
             'copy' => $copy,
             'updatedAt' => now()->toIso8601String(),
-        ]);
+        ])->header('Access-Control-Allow-Origin', '*')->header('Cache-Control', 'public, max-age=60');
     }
 }

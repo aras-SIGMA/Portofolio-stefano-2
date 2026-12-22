@@ -1,10 +1,12 @@
 import { motion } from "framer-motion";
-import { profile } from "../data/profile";
+import { useContent } from "../context/ContentContext";
+import { track } from "../lib/telemetry";
 import { useI18n } from "../i18n";
 import LangTitle from "./LangTitle";
 import { Reveal, RevealItem, RevealStagger } from "./motion/Reveal";
 
 export default function Contact() {
+  const { profile } = useContent();
   const { t } = useI18n();
   const channels = [
     { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
@@ -32,6 +34,7 @@ export default function Contact() {
           <RevealItem key={c.label}>
             <motion.a
               href={c.href}
+              onClick={() => track("click", `contact:${c.label}`)}
               target={c.href.startsWith("mailto") ? undefined : "_blank"}
               rel="noreferrer"
               whileHover={{ y: -4 }}

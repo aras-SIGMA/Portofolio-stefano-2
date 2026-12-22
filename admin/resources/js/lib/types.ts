@@ -51,3 +51,63 @@ export type CopyEntry = {
     id_text: string;
     en_text: string;
 };
+
+export type AnalyticsData = {
+    range: number;
+    totals: {
+        pageviews: number;
+        clicks: number;
+        fallbacks: number;
+        visitors: number;
+        open_errors: number;
+        errors_in_range: number;
+    };
+    daily: Array<{
+        date: string;
+        pageviews: number;
+        clicks: number;
+        fallbacks: number;
+    }>;
+    topEvents: Array<{ event: string; total: number }>;
+    topPaths: Array<{ path: string | null; total: number }>;
+    fallbacks: Array<{ event: string; total: number }>;
+    recentErrors: ErrorLog[];
+    health: {
+        status: string;
+        database: string;
+        content: { profile: number; projects: number; copy_entries: number };
+        retention_days: number;
+    };
+};
+
+export type ErrorLog = {
+    id: number;
+    source: string;
+    message: string;
+    path: string | null;
+    context: Record<string, unknown> | null;
+    occurrences: number;
+    resolved_at: string | null;
+    created_at: string;
+    updated_at: string;
+};
+
+export type MonthlyReportSummary = {
+    id: number;
+    month: string;
+    stats: {
+        pageviews: number;
+        clicks: number;
+        fallbacks: number;
+        visitors: number;
+        active_days: number;
+        errors_in_month: number;
+        open_errors: number;
+    };
+    created_at: string;
+};
+
+export type MonthlyReportDetail = MonthlyReportSummary & {
+    markdown: string;
+    csv: string;
+};

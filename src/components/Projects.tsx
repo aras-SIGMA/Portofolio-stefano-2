@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { useGithubRepos } from "../hooks/useGithubRepos";
+import { resolveMediaUrl, useContent } from "../context/ContentContext";
+import { track } from "../lib/telemetry";
 import { useI18n } from "../i18n";
 import LangTitle from "./LangTitle";
 import { Reveal } from "./motion/Reveal";
@@ -18,7 +20,13 @@ const THUMBS = [
 
 export default function Projects() {
   const { t } = useI18n();
-  const { projects, loading } = useGithubRepos();
+  // Slice pertama integrasi: konten dari admin VPS menggantikan GitHub saat tersedia.
+  // Bila API mati, tetap pakai GitHub live + fallback statis seperti sebelumnya.
+  const { projects: apiProjects, source } = useContent();
+  const { projects: githubProjects, loading } = useGithubRepos({
+    enabled: source === "fallback",
+  });
+  const projects = source === "fallback" ? githubProjects : apiProjects;
 
   return (
     <section id="projects" className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
@@ -47,8 +55,9 @@ export default function Projects() {
         <GlowCardGrid className="mt-8 sm:mt-10">
           {projects.map((p, i) => (
             <motion.a
-              key={p.repo}
-              href={p.repo}
+              key={p.repo || `${p.name}-${i}`}
+              href={p.repo || p.demo || "#projects"}
+              onClick={() => track("click", `project:${p.name}`)}
               target="_blank"
               rel="noreferrer"
               initial={{ opacity: 0, y: 24 }}
@@ -67,7 +76,7 @@ export default function Projects() {
                     ? `${t("projects.featured")} · ${p.language}`
                     : p.language
                 }
-                avatar={THUMBS[i % THUMBS.length]}
+                avatar={resolveMediaUrl(p.thumbnail) ?? THUMBS[i % THUMBS.length]}
               />
             </motion.a>
           ))}

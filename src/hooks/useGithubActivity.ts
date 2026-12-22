@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ActivityDatum } from "../components/ui/activity-heatmap";
+import { track } from "../lib/telemetry";
 
 const FETCH_TIMEOUT_MS = 8000;
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -62,7 +63,9 @@ export function useGithubActivity(username: string) {
           setLive(true);
         }
       })
-      .catch(() => {})
+      .catch(() => {
+        if (!cancelled) track("fallback", "github_activity");
+      })
       .finally(() => window.clearTimeout(timer));
 
     return () => {
