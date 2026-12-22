@@ -8,6 +8,7 @@ const links = [
     { to: '/skills', label: 'Skills' },
     { to: '/certifications', label: 'Sertifikasi' },
     { to: '/copy', label: 'Copy i18n' },
+    { to: '/reports', label: 'Laporan' },
 ];
 
 export function Layout() {

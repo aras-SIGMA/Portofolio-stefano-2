@@ -9,3 +9,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('analytics:prune')->daily();
+Schedule::command('reports:monthly')->monthlyOn(1, '01:00');

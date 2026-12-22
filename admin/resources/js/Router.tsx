@@ -7,6 +7,7 @@ import { Projects } from './pages/Projects';
 import { Skills } from './pages/Skills';
 import { Certifications } from './pages/Certifications';
 import { CopyPage } from './pages/CopyPage';
+import { Reports } from './pages/Reports';
 import { ProfilePage } from './pages/ProfilePage';
 import type { ReactNode } from 'react';
 
@@ -41,6 +42,7 @@ export function App() {
                     <Route path="skills" element={<Skills />} />
                     <Route path="certifications" element={<Certifications />} />
                     <Route path="copy" element={<CopyPage />} />
+                    <Route path="reports" element={<Reports />} />
                 </Route>
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

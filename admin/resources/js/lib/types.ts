@@ -91,3 +91,23 @@ export type ErrorLog = {
     created_at: string;
     updated_at: string;
 };
+
+export type MonthlyReportSummary = {
+    id: number;
+    month: string;
+    stats: {
+        pageviews: number;
+        clicks: number;
+        fallbacks: number;
+        visitors: number;
+        active_days: number;
+        errors_in_month: number;
+        open_errors: number;
+    };
+    created_at: string;
+};
+
+export type MonthlyReportDetail = MonthlyReportSummary & {
+    markdown: string;
+    csv: string;
+};

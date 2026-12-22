@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\Admin\AnalyticsController;
 use App\Http\Controllers\Api\Admin\CertificationController;
 use App\Http\Controllers\Api\Admin\CopyEntryController;
 use App\Http\Controllers\Api\Admin\ErrorLogController;
+use App\Http\Controllers\Api\Admin\MonthlyReportController;
 use App\Http\Controllers\Api\Admin\ProfileController;
 use App\Http\Controllers\Api\Admin\ProjectController;
 use App\Http\Controllers\Api\Admin\SkillGroupController;
@@ -29,6 +30,10 @@ Route::get('/user', [AuthController::class, 'user'])->middleware('auth:sanctum')
 Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
     Route::get('/analytics', [AnalyticsController::class, 'index']);
     Route::get('/errors', [ErrorLogController::class, 'index']);
+    Route::get('/reports', [MonthlyReportController::class, 'index']);
+    Route::post('/reports/generate', [MonthlyReportController::class, 'generate']);
+    Route::get('/reports/{report}', [MonthlyReportController::class, 'show']);
+    Route::get('/reports/{report}/download', [MonthlyReportController::class, 'download']);
     Route::post('/errors/{error}/resolve', [ErrorLogController::class, 'resolve']);
 
     Route::get('/profile', [ProfileController::class, 'show']);
