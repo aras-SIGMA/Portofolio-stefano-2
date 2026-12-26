@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Project;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ProjectController extends Controller
 {
@@ -45,6 +46,8 @@ class ProjectController extends Controller
             'description' => ['nullable', 'string', 'max:2000'],
             'language' => ['nullable', 'string', 'max:80'],
             'demo' => ['nullable', 'url:http,https', 'max:500'],
+            'download_url' => ['nullable', 'url:http,https', 'max:500'],
+            'platform' => ['nullable', Rule::in(['web', 'android', 'desktop'])],
             'repo' => ['nullable', 'url:http,https', 'max:500'],
             'featured' => ['boolean'],
             'sort_order' => ['integer', 'min:0', 'max:9999'],

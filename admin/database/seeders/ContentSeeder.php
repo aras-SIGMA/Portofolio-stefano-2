@@ -45,7 +45,10 @@ class ContentSeeder extends Seeder
                     'description' => $p['description'] ?? null,
                     'language' => $p['language'] ?? null,
                     'demo' => $p['demo'] ?? null,
+                    'download_url' => $p['download_url'] ?? null,
+                    'platform' => $p['platform'] ?? 'web',
                     'repo' => $p['repo'] ?? null,
+                    'thumbnail' => $p['thumbnail'] ?? null,
                     'featured' => (bool) ($p['featured'] ?? false),
                     'sort_order' => $i,
                 ]);

@@ -146,6 +146,8 @@ class AnalyticsAndErrorsTest extends TestCase
 
     public function test_prune_command_respects_retention_setting(): void
     {
+        $this->travelTo(now()->startOfSecond());
+
         Setting::query()->create(['key' => 'analytics_retention_days', 'value' => '30']);
 
         DB::table('analytics_events')->insert([

@@ -134,8 +134,8 @@
   {
     "key": "projects.subtitle",
     "group": "projects",
-    "id_text": "Project pribadi dan eksperimen — geser untuk melihat semua karya.",
-    "en_text": "Personal projects and experiments — swipe to see all of my work."
+    "id_text": "Screenshot asli, deskripsi singkat, dan tautan langsung ke demo atau file instalasi.",
+    "en_text": "Real screenshots, a short description, and direct links to the live demo or installer."
   },
   {
     "key": "projects.featured",
@@ -146,14 +146,50 @@
   {
     "key": "projects.demo",
     "group": "projects",
-    "id_text": "Demo",
-    "en_text": "Demo"
+    "id_text": "Live Demo",
+    "en_text": "Live Demo"
+  },
+  {
+    "key": "projects.download",
+    "group": "projects",
+    "id_text": "Download",
+    "en_text": "Download"
+  },
+  {
+    "key": "projects.downloadApk",
+    "group": "projects",
+    "id_text": "Download APK",
+    "en_text": "Download APK"
+  },
+  {
+    "key": "projects.downloadExe",
+    "group": "projects",
+    "id_text": "Download EXE",
+    "en_text": "Download EXE"
   },
   {
     "key": "projects.repo",
     "group": "projects",
-    "id_text": "Repo",
-    "en_text": "Repo"
+    "id_text": "Source",
+    "en_text": "Source"
+  },
+  {
+    "key": "projects.detail",
+    "group": "projects",
+    "id_text": "Lihat detail",
+    "en_text": "View details"
+  },
+  {
+    "key": "projects.close",
+    "group": "projects",
+    "id_text": "Tutup",
+    "en_text": "Close"
+  },
+  {
+    "key": "projects.noImage",
+    "group": "projects",
+    "id_text": "Belum ada screenshot",
+    "en_text": "No screenshot yet"
   },
   {
     "key": "projects.scrollLeft",
@@ -218,14 +254,50 @@
   {
     "key": "certs.subtitle",
     "group": "certs",
-    "id_text": "Semua sertifikat dikelompokkan per kategori. Arahkan kursor untuk membuka map, klik untuk melihat isinya, lalu klik salah satu sertifikat untuk memverifikasi di Dicoding.",
-    "en_text": "All certificates are grouped by category. Hover to open the folder, click to view its contents, then click a certificate to verify it on Dicoding."
+    "id_text": "Klik sertifikat untuk melihat gambar ukuran penuh dan tautan verifikasi.",
+    "en_text": "Click a certificate to view the full-size image and its verification link."
+  },
+  {
+    "key": "certs.all",
+    "group": "certs",
+    "id_text": "Semua",
+    "en_text": "All"
+  },
+  {
+    "key": "certs.view",
+    "group": "certs",
+    "id_text": "Lihat sertifikat",
+    "en_text": "View certificate"
   },
   {
     "key": "certs.verify",
     "group": "certs",
-    "id_text": "verifikasi",
-    "en_text": "verify"
+    "id_text": "Verifikasi",
+    "en_text": "Verify"
+  },
+  {
+    "key": "certs.close",
+    "group": "certs",
+    "id_text": "Tutup",
+    "en_text": "Close"
+  },
+  {
+    "key": "certs.prev",
+    "group": "certs",
+    "id_text": "Sebelumnya",
+    "en_text": "Previous"
+  },
+  {
+    "key": "certs.next",
+    "group": "certs",
+    "id_text": "Berikutnya",
+    "en_text": "Next"
+  },
+  {
+    "key": "certs.noImage",
+    "group": "certs",
+    "id_text": "Gambar belum tersedia",
+    "en_text": "Image not available"
   },
   {
     "key": "github.title",

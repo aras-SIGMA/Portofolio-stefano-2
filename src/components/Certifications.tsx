@@ -1,20 +1,20 @@
-import { useMemo, useRef } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { useContent, resolveMediaUrl } from "../context/ContentContext";
+import { track } from "../lib/telemetry";
 import { useI18n } from "../i18n";
-import { useIsDark } from "../hooks/useIsDark";
-import { useIsMobile } from "../hooks/useIsMobile";
 import LangTitle from "./LangTitle";
 import { Reveal } from "./motion/Reveal";
-import GlassFolder, { type FolderFile } from "./ui/glass-folder-cards";
+import { Lightbox } from "./ui/lightbox";
+import type { Certification } from "../data/certifications";
 
 const certImages = import.meta.glob("../assets/sertifikat_*.webp", {
   eager: true,
   import: "default",
 }) as Record<string, string>;
 
-const certImage = (file?: string) =>
-  file ? certImages[`../assets/${file}`] : undefined;
+const certImage = (file?: string | null) =>
+  file ? certImages[`../assets/${file}`] ?? resolveMediaUrl(file) : undefined;
 
 const BASE_CATEGORIES = [
   "Data & AI",
@@ -22,60 +22,12 @@ const BASE_CATEGORIES = [
   "Professional Skills",
 ];
 
-/** Satu folder glass per kategori; isinya file-file sertifikat. */
-function CategoryFolder({
-  category,
-  index,
-  folderWidth,
-}: {
-  category: string;
-  index: number;
-  folderWidth: number;
-}) {
-  const isDark = useIsDark();
-  const { certifications } = useContent();
-  const items = useMemo(
-    () =>
-      certifications
-        .filter((c) => c.category === category)
-        .map<FolderFile>((c) => ({
-          name: c.title,
-          meta: `${c.issuer} · ${c.year}`,
-          image: certImage(c.image) ?? resolveMediaUrl(c.image),
-          href: c.link,
-        })),
-    [category, certifications],
-  );
-
-  const art = (["glacier", "dusk", "verdant"] as const)[index % 3];
-
-  return (
-    <GlassFolder
-      label={category}
-      tone={isDark ? "dark" : "light"}
-      art={art}
-      seed={index * 7 + 3}
-      files={items}
-      action="none"
-      width={folderWidth}
-      className="max-w-full"
-    />
-  );
-}
-
 export default function Certifications() {
   const { t } = useI18n();
   const { certifications } = useContent();
-  const isMobile = useIsMobile();
-  const ref = useRef<HTMLElement>(null);
-  // Progress line timeline: tumbuh mengikuti scroll
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 70%", "end 60%"],
-  });
-  const lineScale = useSpring(scrollYProgress, { stiffness: 90, damping: 25 });
+  const [category, setCategory] = useState("all");
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
-  // Kategori mengikuti data dari admin; urutan dasar dipertahankan, kategori baru ditambahkan di akhir.
   const categories = useMemo(() => {
     const present = new Set(certifications.map((c) => c.category).filter(Boolean));
     return [
@@ -84,8 +36,23 @@ export default function Certifications() {
     ];
   }, [certifications]);
 
+  const visible = useMemo(
+    () =>
+      category === "all"
+        ? certifications
+        : certifications.filter((c) => c.category === category),
+    [certifications, category],
+  );
+
+  useEffect(() => {
+    setActiveIndex(null);
+  }, [category]);
+
+  const active = activeIndex !== null ? visible[activeIndex] ?? null : null;
+  const activeImage = active ? certImage(active.image) : undefined;
+
   return (
-    <section ref={ref} id="certifications" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+    <section id="certifications" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
       <Reveal>
         <p className="font-mono text-xs uppercase tracking-[0.08em] text-text-muted">
           Certification &amp; Training
@@ -98,45 +65,137 @@ export default function Certifications() {
         </p>
       </Reveal>
 
-      <div className="relative mt-8 pl-4 sm:mt-10 sm:pl-6">
-        {/* Track + progress line */}
-        <div className="absolute left-0 top-0 h-full w-px bg-surface-border" />
-        <motion.div
-          style={{ scaleY: lineScale }}
-          className="absolute left-0 top-0 h-full w-px origin-top bg-primary"
-        />
-
-        <div className="flex flex-wrap items-end justify-center gap-x-10 gap-y-10 py-4 sm:gap-y-16 sm:py-6">
-          {categories.map((category, i) => (
-            <motion.div
-              key={category}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.12, ease: "easeOut" }}
+      <div className="mt-8 flex flex-wrap gap-2 sm:mt-10" role="group" aria-label={t("certs.title")}>
+        {["all", ...categories].map((cat) => {
+          const selected = category === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setCategory(cat)}
+              aria-pressed={selected}
+              className={
+                selected
+                  ? "rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-contrast transition"
+                  : "rounded-full border border-surface-border bg-surface-card px-3.5 py-1.5 text-xs font-medium text-text-muted transition hover:border-primary hover:text-primary"
+              }
             >
-              <CategoryFolder
-                category={category}
-                index={i}
-                folderWidth={isMobile ? 268 : 340}
-              />
-            </motion.div>
-          ))}
-        </div>
-
-        <ol className="sr-only">
-          {certifications.map((c) => (
-            <li key={c.title}>
-              {c.title} — {c.issuer} {c.year}
-              {c.link ? (
-                <a href={c.link} target="_blank" rel="noreferrer">
-                  {t("certs.verify")}
-                </a>
-              ) : null}
-            </li>
-          ))}
-        </ol>
+              {cat === "all" ? t("certs.all") : cat}
+            </button>
+          );
+        })}
       </div>
+
+      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {visible.map((c: Certification, i) => {
+          const image = certImage(c.image);
+          return (
+            <motion.article
+              key={`${c.title}-${i}`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4, delay: Math.min(i * 0.04, 0.24), ease: "easeOut" }}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-surface-border bg-surface-card transition hover:border-primary/50 hover:shadow-lg"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveIndex(i);
+                  track("click", `cert:${c.title}:view`);
+                }}
+                aria-label={`${t("certs.view")}: ${c.title}`}
+                className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-accent-soft p-3"
+              >
+                {image ? (
+                  <img
+                    src={image}
+                    alt={c.title}
+                    loading="lazy"
+                    className="size-full object-contain transition duration-300 group-hover:scale-[1.02]"
+                  />
+                ) : (
+                  <span className="text-xs text-text-muted">{t("certs.noImage")}</span>
+                )}
+                <span className="absolute bottom-2 right-2 rounded-md bg-black/65 px-2 py-1 text-[11px] font-medium text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                  {t("certs.view")} ↗
+                </span>
+              </button>
+
+              <div className="flex flex-1 flex-col p-4">
+                <h3 className="text-sm font-semibold leading-snug text-text-main">{c.title}</h3>
+                <p className="mt-1 text-xs text-text-muted">
+                  {[c.issuer, c.year].filter(Boolean).join(" · ")}
+                </p>
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
+                  {c.category && (
+                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+                      {c.category}
+                    </span>
+                  )}
+                  {c.link && (
+                    <a
+                      href={c.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => track("click", `cert:${c.title}:verify`)}
+                      className="text-xs font-medium text-primary transition hover:underline"
+                    >
+                      {t("certs.verify")} ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.article>
+          );
+        })}
+      </div>
+
+      <Lightbox
+        open={active !== null}
+        onClose={() => setActiveIndex(null)}
+        label={active?.title ?? ""}
+        closeLabel={t("certs.close")}
+        onPrev={activeIndex !== null && activeIndex > 0 ? () => setActiveIndex(activeIndex - 1) : undefined}
+        onNext={activeIndex !== null && activeIndex < visible.length - 1 ? () => setActiveIndex(activeIndex + 1) : undefined}
+        prevLabel={t("certs.prev")}
+        nextLabel={t("certs.next")}
+      >
+        {active && (
+          <div className="space-y-4 pt-2">
+            {activeImage ? (
+              <img
+                src={activeImage}
+                alt={active.title}
+                className="mx-auto max-h-[70vh] w-full rounded-xl bg-accent-soft object-contain"
+              />
+            ) : (
+              <div className="grid h-48 place-items-center rounded-xl bg-accent-soft text-sm text-text-muted">
+                {t("certs.noImage")}
+              </div>
+            )}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="font-display text-lg font-semibold text-text-main">{active.title}</h3>
+                <p className="mt-0.5 text-xs text-text-muted">
+                  {[active.issuer, active.year, active.category].filter(Boolean).join(" · ")}
+                </p>
+              </div>
+              {active.link && (
+                <a
+                  href={active.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => track("click", `cert:${active.title}:verify`)}
+                  className="inline-flex rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-contrast transition hover:opacity-90"
+                >
+                  {t("certs.verify")} ↗
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+      </Lightbox>
     </section>
   );
 }

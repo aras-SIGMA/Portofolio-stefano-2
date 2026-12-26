@@ -86,6 +86,11 @@ function normalize(raw: unknown): NormalizedContent | null {
       description: str(p.description) ?? "",
       language: str(p.language) ?? "",
       demo: safeHttpUrl(p.demo),
+      download_url: safeHttpUrl(p.download_url) ?? null,
+      platform:
+        p.platform === "web" || p.platform === "android" || p.platform === "desktop"
+          ? p.platform
+          : null,
       repo: safeHttpUrl(p.repo) ?? "",
       featured: p.featured === true,
       sort_order: typeof p.sort_order === "number" ? p.sort_order : undefined,

@@ -53,7 +53,10 @@ class AdminCrudTest extends TestCase
             'description' => 'Deskripsi singkat.',
             'language' => 'TypeScript',
             'demo' => 'https://example.com',
+            'download_url' => 'https://example.com/app.apk',
+            'platform' => 'android',
             'repo' => 'https://github.com/aras-SIGMA/baru',
+            'thumbnail' => '/uploads/cleano.webp',
             'featured' => true,
             'sort_order' => 5,
         ];
@@ -61,6 +64,7 @@ class AdminCrudTest extends TestCase
         $id = $this->postJson('/api/admin/projects', $payload)
             ->assertCreated()
             ->assertJsonPath('data.name', 'Project Baru')
+            ->assertJsonPath('data.thumbnail', '/uploads/cleano.webp')
             ->json('data.id');
 
         $this->assertDatabaseCount('projects', 10);
@@ -75,8 +79,10 @@ class AdminCrudTest extends TestCase
         $this->postJson('/api/admin/projects', [
             'name' => '',
             'demo' => 'ftp://evil.test',
+            'download_url' => 'javascript:alert(1)',
+            'platform' => 'ios',
             'repo' => 'javascript:alert(1)',
-        ])->assertUnprocessable()->assertJsonValidationErrors(['name', 'demo', 'repo']);
+        ])->assertUnprocessable()->assertJsonValidationErrors(['name', 'demo', 'download_url', 'platform', 'repo']);
     }
 
     public function test_skill_groups_and_certifications_crud(): void
@@ -120,7 +126,7 @@ class AdminCrudTest extends TestCase
     {
         $entry = CopyEntry::query()->where('key', 'hero.badge')->firstOrFail();
 
-        $this->getJson('/api/admin/copy')->assertOk()->assertJsonCount(58, 'data');
+        $this->getJson('/api/admin/copy')->assertOk()->assertJsonCount(70, 'data');
 
         $this->putJson("/api/admin/copy/{$entry->id}", [
             'id_text' => 'Terbuka untuk Magang',

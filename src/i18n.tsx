@@ -40,10 +40,16 @@ const id = {
 
   "projects.title": "Project & Karya",
   "projects.subtitle":
-    "Project pribadi dan eksperimen — geser untuk melihat semua karya.",
+    "Screenshot asli, deskripsi singkat, dan tautan langsung ke demo atau file instalasi.",
   "projects.featured": "Featured",
-  "projects.demo": "Demo",
-  "projects.repo": "Repo",
+  "projects.demo": "Live Demo",
+  "projects.download": "Download",
+  "projects.downloadApk": "Download APK",
+  "projects.downloadExe": "Download EXE",
+  "projects.repo": "Source",
+  "projects.detail": "Lihat detail",
+  "projects.close": "Tutup",
+  "projects.noImage": "Belum ada screenshot",
   "projects.scrollLeft": "Geser ke kiri",
   "projects.scrollRight": "Geser ke kanan",
   "projects.fallbackDesc": "Project pribadi — lihat repo untuk detail.",
@@ -57,8 +63,14 @@ const id = {
 
   "certs.title": "Sertifikasi & Training",
   "certs.subtitle":
-    "Semua sertifikat dikelompokkan per kategori. Arahkan kursor untuk membuka map, klik untuk melihat isinya, lalu klik salah satu sertifikat untuk memverifikasi di Dicoding.",
-  "certs.verify": "verifikasi",
+    "Klik sertifikat untuk melihat gambar ukuran penuh dan tautan verifikasi.",
+  "certs.all": "Semua",
+  "certs.view": "Lihat sertifikat",
+  "certs.verify": "Verifikasi",
+  "certs.close": "Tutup",
+  "certs.prev": "Sebelumnya",
+  "certs.next": "Berikutnya",
+  "certs.noImage": "Gambar belum tersedia",
 
   "github.title": "Kontribusi & Statistik",
   "github.repos": "Public Repos",
@@ -120,10 +132,16 @@ const en: Record<TKey, string> = {
 
   "projects.title": "Projects & Work",
   "projects.subtitle":
-    "Personal projects and experiments — swipe to see all of my work.",
+    "Real screenshots, a short description, and direct links to the live demo or installer.",
   "projects.featured": "Featured",
-  "projects.demo": "Demo",
-  "projects.repo": "Repo",
+  "projects.demo": "Live Demo",
+  "projects.download": "Download",
+  "projects.downloadApk": "Download APK",
+  "projects.downloadExe": "Download EXE",
+  "projects.repo": "Source",
+  "projects.detail": "View details",
+  "projects.close": "Close",
+  "projects.noImage": "No screenshot yet",
   "projects.scrollLeft": "Scroll left",
   "projects.scrollRight": "Scroll right",
   "projects.fallbackDesc": "Personal project — see the repo for details.",
@@ -137,8 +155,14 @@ const en: Record<TKey, string> = {
 
   "certs.title": "Certifications & Training",
   "certs.subtitle":
-    "All certificates are grouped by category. Hover to open the folder, click to view its contents, then click a certificate to verify it on Dicoding.",
-  "certs.verify": "verify",
+    "Click a certificate to view the full-size image and its verification link.",
+  "certs.all": "All",
+  "certs.view": "View certificate",
+  "certs.verify": "Verify",
+  "certs.close": "Close",
+  "certs.prev": "Previous",
+  "certs.next": "Next",
+  "certs.noImage": "Image not available",
 
   "github.title": "Contributions & Stats",
   "github.repos": "Public Repos",

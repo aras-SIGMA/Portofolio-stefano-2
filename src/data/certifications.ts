@@ -13,13 +13,6 @@ export interface Certification {
 /** Data asli — diekstrak dari sertifikat Dicoding milik Stefano. */
 export const certifications: Certification[] = [
   {
-    title: "Belajar Fundamental Deep Learning",
-    issuer: "Dicoding",
-    year: "2026",
-    category: "Data & AI",
-    link: "https://dicoding.com/certificates/RVZKMEWLEXD5",
-  },
-  {
     title: "Belajar Machine Learning untuk Pemula",
     issuer: "Dicoding",
     year: "2026",
@@ -98,5 +91,12 @@ export const certifications: Certification[] = [
     category: "Professional Skills",
     link: "https://dicoding.com/certificates/KEXLM3Y7RZG2",
     image: "sertifikat_course_Introduction_to_Financial_Literacy_page-0001.webp",
+  },
+  {
+    title: "Belajar Fundamental Deep Learning",
+    issuer: "Dicoding",
+    year: "2026",
+    category: "Data & AI",
+    link: "https://dicoding.com/certificates/RVZKMEWLEXD5",
   },
 ];

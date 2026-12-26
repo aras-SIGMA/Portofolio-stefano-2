@@ -19,7 +19,7 @@ class ContentTest extends TestCase
         $this->assertDatabaseCount('projects', 9);
         $this->assertDatabaseCount('skill_groups', 4);
         $this->assertDatabaseCount('certifications', 11);
-        $this->assertDatabaseCount('copy_entries', 58);
+        $this->assertDatabaseCount('copy_entries', 70);
     }
 
     public function test_public_content_endpoint_returns_portfolio_shape(): void
@@ -32,10 +32,19 @@ class ContentTest extends TestCase
             ->assertJsonPath('profile.name', 'Stefano')
             ->assertJsonPath('profile.about.0', fn ($v) => is_string($v) && $v !== '')
             ->assertJsonCount(9, 'projects')
+            ->assertJsonPath('projects.0.platform', 'web')
+            ->assertJsonPath('projects.0.thumbnail', '/uploads/cleano.webp')
             ->assertJsonCount(4, 'skills')
             ->assertJsonPath('skills.0.category', 'Frontend')
             ->assertJsonCount(11, 'certifications')
-            ->assertJsonStructure(['profile', 'projects', 'skills', 'certifications', 'copy' => ['id', 'en'], 'updatedAt']);
+            ->assertJsonStructure([
+                'profile',
+                'projects' => [['description', 'demo', 'download_url', 'platform', 'thumbnail']],
+                'skills',
+                'certifications',
+                'copy' => ['id', 'en'],
+                'updatedAt',
+            ]);
 
         $copy = $response->json('copy');
         $this->assertSame('Terbuka untuk Bekerja', $copy['id']['hero.badge']);

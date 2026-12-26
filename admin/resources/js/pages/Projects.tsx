@@ -19,6 +19,8 @@ type ProjectForm = {
     description: string;
     language: string;
     demo: string;
+    download_url: string;
+    platform: 'web' | 'android' | 'desktop';
     repo: string;
     featured: boolean;
     sort_order: string;
@@ -30,6 +32,8 @@ const emptyForm: ProjectForm = {
     description: '',
     language: '',
     demo: '',
+    download_url: '',
+    platform: 'web',
     repo: '',
     featured: false,
     sort_order: '0',
@@ -42,6 +46,8 @@ function toForm(p: Project): ProjectForm {
         description: p.description ?? '',
         language: p.language ?? '',
         demo: p.demo ?? '',
+        download_url: p.download_url ?? '',
+        platform: p.platform ?? 'web',
         repo: p.repo ?? '',
         featured: p.featured,
         sort_order: String(p.sort_order ?? 0),
@@ -178,6 +184,17 @@ export function Projects() {
                                                     {p.description && (
                                                         <p className="mt-0.5 line-clamp-2 max-w-md text-xs text-ink-500">{p.description}</p>
                                                     )}
+                                                    {(p.demo || p.download_url || p.repo) && (
+                                                        <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11px] text-ink-500">
+                                                            {p.demo && <span className="rounded bg-brand-50 px-1.5 py-0.5 text-brand-700">Online</span>}
+                                                            {p.download_url && (
+                                                                <span className="rounded bg-amber-50 px-1.5 py-0.5 text-amber-700">
+                                                                    Download {p.platform === 'android' ? 'APK' : p.platform === 'desktop' ? 'EXE' : ''}
+                                                                </span>
+                                                            )}
+                                                            {p.repo && <span className="rounded bg-surface px-1.5 py-0.5">Repo</span>}
+                                                        </div>
+                                                    )}
                                                 </div>
                                             </div>
                                         </td>
@@ -220,15 +237,35 @@ export function Projects() {
                         <Field label="Urutan" htmlFor="project-order" error={errors.sort_order?.[0]}>
                             <input id="project-order" type="number" min={0} className={inputClass} value={form.sort_order} onChange={(e) => set('sort_order', e.target.value)} />
                         </Field>
-                        <Field label="Demo URL" htmlFor="project-demo" error={errors.demo?.[0]}>
+                        <Field label="Platform" htmlFor="project-platform" error={errors.platform?.[0]}>
+                            <select
+                                id="project-platform"
+                                className={inputClass}
+                                value={form.platform}
+                                onChange={(e) => set('platform', e.target.value as ProjectForm['platform'])}
+                            >
+                                <option value="web">Web</option>
+                                <option value="android">Android (APK)</option>
+                                <option value="desktop">Desktop (EXE)</option>
+                            </select>
+                        </Field>
+                        <Field label="Link Online (Web)" htmlFor="project-demo" error={errors.demo?.[0]}>
                             <input id="project-demo" className={inputClass} value={form.demo} onChange={(e) => set('demo', e.target.value)} placeholder="https://…" />
+                        </Field>
+                        <Field label="Link Download (APK / EXE)" htmlFor="project-download" error={errors.download_url?.[0]}>
+                            <input id="project-download" className={inputClass} value={form.download_url} onChange={(e) => set('download_url', e.target.value)} placeholder="https://…" />
                         </Field>
                         <Field label="Repo URL" htmlFor="project-repo" error={errors.repo?.[0]}>
                             <input id="project-repo" className={inputClass} value={form.repo} onChange={(e) => set('repo', e.target.value)} placeholder="https://github.com/…" />
                         </Field>
                     </div>
 
-                    <ImageInput label="Thumbnail" value={form.thumbnail} onChange={(v) => set('thumbnail', v)} />
+                    <ImageInput
+                        label="Screenshot utama (tampilan aplikasi)"
+                        hint="Tampil tajam di kartu project. JPG, PNG, WebP, atau GIF. Maks 5 MB."
+                        value={form.thumbnail}
+                        onChange={(v) => set('thumbnail', v)}
+                    />
 
                     <label className="flex items-center gap-2 text-sm font-medium text-ink-700">
                         <input type="checkbox" checked={form.featured} onChange={(e) => set('featured', e.target.checked)} className="size-4 accent-[#1560bd]" />
