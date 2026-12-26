@@ -22,6 +22,9 @@ function downloadLabel(project: Project, t: ReturnType<typeof useI18n>["t"]): st
   return t("projects.download");
 }
 
+/** Aplikasi mobile ditampilkan dalam bingkai ponsel agar kanvas screenshot sesuai aplikasi. */
+const isMobileCanvas = (project: Project) => project.platform === "android";
+
 export default function Projects() {
   const { t } = useI18n();
   const { projects: apiProjects, source } = useContent();
@@ -116,7 +119,18 @@ export default function Projects() {
                   aria-label={`${t("projects.detail")}: ${p.name}`}
                   className="group relative block aspect-[16/10] w-full overflow-hidden bg-accent-soft text-left"
                 >
-                  {image ? (
+                  {image && isMobileCanvas(p) ? (
+                    <div className="flex size-full items-center justify-center bg-gradient-to-br from-accent-soft via-surface-card to-accent-soft px-4 py-3">
+                      <div className="relative h-full overflow-hidden rounded-[1.35rem] border-[4px] border-[#1c2430] bg-[#1c2430] shadow-lg ring-1 ring-white/15 transition duration-500 group-hover:scale-[1.03]">
+                        <img
+                          src={image}
+                          alt={`Screenshot ${p.name}`}
+                          loading="lazy"
+                          className="block h-full w-auto object-contain"
+                        />
+                      </div>
+                    </div>
+                  ) : image ? (
                     <img
                       src={image}
                       alt={`Screenshot ${p.name}`}
@@ -166,7 +180,17 @@ export default function Projects() {
       >
         {active && (
           <div className="space-y-4 pt-2">
-            {activeImage ? (
+            {activeImage && isMobileCanvas(active) ? (
+              <div className="flex justify-center">
+                <div className="overflow-hidden rounded-[2rem] border-[6px] border-[#1c2430] bg-[#1c2430] shadow-2xl ring-1 ring-white/15">
+                  <img
+                    src={activeImage}
+                    alt={`Screenshot ${active.name}`}
+                    className="block max-h-[65vh] w-auto object-contain"
+                  />
+                </div>
+              </div>
+            ) : activeImage ? (
               <img
                 src={activeImage}
                 alt={`Screenshot ${active.name}`}

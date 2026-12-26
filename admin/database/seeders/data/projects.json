@@ -4,6 +4,7 @@
     "description": "Smart Laundry POS & pelacakan order: portal kasir (omzet, POS, estafet mesin) dan portal pelanggan (QR member, poin, voucher) dalam satu aplikasi Flutter.",
     "language": "Flutter / Laravel",
     "repo": "https://github.com/aras-SIGMA/Cleano-",
+    "platform": "android",
     "featured": true,
     "thumbnail": "/uploads/cleano.webp"
   },
@@ -29,6 +30,7 @@
     "description": "Aplikasi blog management: Flutter + Node.js Express, autentikasi JWT, CRUD artikel, kategori, dan pencarian.",
     "language": "Flutter / Node.js",
     "repo": "https://github.com/aras-SIGMA/Vivilia-Blog-App_mobileApp-",
+    "platform": "android",
     "featured": true,
     "thumbnail": "/uploads/vivilia.webp"
   },
@@ -41,19 +43,20 @@
     "thumbnail": "/uploads/ai-rps.webp"
   },
   {
-    "name": "QR Code Generator",
-    "description": "Generator QR code dari teks atau URL langsung di browser dengan JavaScript murni.",
-    "language": "HTML / CSS / JS",
-    "repo": "https://github.com/aras-SIGMA/QR-Code-Generator",
-    "thumbnail": "/uploads/qr-code-generator.webp"
+    "name": "Dompet Rumah",
+    "description": "Aplikasi keuangan keluarga untuk membagi gaji ke amplop belanja, tagihan, dan uang saku anak; pencatatan transaksi bareng di Flutter dan web.",
+    "language": "Flutter / Svelte / Laravel",
+    "repo": "https://github.com/aras-SIGMA/DompetRumah",
+    "platform": "android",
+    "thumbnail": "/uploads/dompet-rumah.webp"
   },
   {
-    "name": "Crud Produk",
-    "description": "CRUD data produk dengan Next.js App Router dan MySQL (Aiven), lengkap dengan kategori dan API route.",
-    "language": "Next.js / MySQL",
-    "demo": "https://crud-produk.vercel.app",
-    "repo": "https://github.com/aras-SIGMA/Crud-Produk",
-    "thumbnail": "/uploads/crud-produk.webp"
+    "name": "Reamy",
+    "description": "Perpustakaan baca local-first untuk buku, komik, manga, dan manhwa: berkas CBZ/EPUB tetap di perangkat, rak lokal, dan metadata dari Laravel.",
+    "language": "Flutter / SvelteKit / Laravel",
+    "repo": "https://github.com/aras-SIGMA/Reamy",
+    "platform": "android",
+    "thumbnail": "/uploads/reamy.webp"
   },
   {
     "name": "Notespace",
