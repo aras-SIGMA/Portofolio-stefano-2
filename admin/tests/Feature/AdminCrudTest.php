@@ -133,7 +133,7 @@ class AdminCrudTest extends TestCase
     {
         $entry = CopyEntry::query()->where('key', 'hero.badge')->firstOrFail();
 
-        $this->getJson('/api/admin/copy')->assertOk()->assertJsonCount(75, 'data');
+        $this->getJson('/api/admin/copy')->assertOk()->assertJsonCount(77, 'data');
 
         $this->putJson("/api/admin/copy/{$entry->id}", [
             'id_text' => 'Terbuka untuk Magang',

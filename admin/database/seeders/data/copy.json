@@ -168,6 +168,12 @@
     "en_text": "View case study"
   },
   {
+    "key": "projects.more",
+    "group": "projects",
+    "id_text": "Karya Lainnya",
+    "en_text": "More Work"
+  },
+  {
     "key": "projects.featured",
     "group": "projects",
     "id_text": "Featured",
@@ -250,6 +256,12 @@
     "group": "skills",
     "id_text": "Keahlian",
     "en_text": "Skills"
+  },
+  {
+    "key": "skills.all",
+    "group": "skills",
+    "id_text": "Semua",
+    "en_text": "All"
   },
   {
     "key": "skills.frontend",

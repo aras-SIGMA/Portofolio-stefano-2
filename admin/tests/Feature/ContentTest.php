@@ -19,7 +19,7 @@ class ContentTest extends TestCase
         $this->assertDatabaseCount('projects', 9);
         $this->assertDatabaseCount('skill_groups', 4);
         $this->assertDatabaseCount('certifications', 11);
-        $this->assertDatabaseCount('copy_entries', 75);
+        $this->assertDatabaseCount('copy_entries', 77);
     }
 
     public function test_public_content_endpoint_returns_portfolio_shape(): void

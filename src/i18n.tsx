@@ -46,6 +46,7 @@ const id = {
   "projects.solution": "Dibangun",
   "projects.result": "Hasil",
   "projects.viewCase": "Lihat studi kasus",
+  "projects.more": "Karya Lainnya",
   "projects.featured": "Featured",
   "projects.demo": "Live Demo",
   "projects.download": "Download",
@@ -61,6 +62,7 @@ const id = {
   "projects.otherLang": "Lainnya",
 
   "skills.title": "Keahlian",
+  "skills.all": "Semua",
   "skills.frontend": "Frontend",
   "skills.mobile": "Mobile",
   "skills.backend": "Backend",
@@ -143,6 +145,7 @@ const en: Record<TKey, string> = {
   "projects.solution": "Built",
   "projects.result": "Outcome",
   "projects.viewCase": "View case study",
+  "projects.more": "More Work",
   "projects.featured": "Featured",
   "projects.demo": "Live Demo",
   "projects.download": "Download",
@@ -158,6 +161,7 @@ const en: Record<TKey, string> = {
   "projects.otherLang": "Other",
 
   "skills.title": "Skills",
+  "skills.all": "All",
   "skills.frontend": "Frontend",
   "skills.mobile": "Mobile",
   "skills.backend": "Backend",

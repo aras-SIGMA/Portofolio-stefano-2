@@ -85,11 +85,11 @@ export default function Navbar() {
         <nav
           className={`border-b transition-all duration-300 ${
             scrolled || open
-              ? "border-surface-border bg-bg-base/95 backdrop-blur-md"
+              ? "border-surface-border bg-bg-base backdrop-blur-md"
               : "border-transparent bg-transparent"
           }`}
         >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-page items-center justify-between px-4 sm:px-6">
           <a
             href="#home"
             className="font-display text-lg font-semibold tracking-tight"
@@ -150,7 +150,7 @@ export default function Navbar() {
               aria-label={t("nav.openMenu")}
               aria-expanded={open}
               aria-controls="mobile-nav-dialog"
-              className="flex h-10 w-10 touch-manipulation items-center justify-center rounded-full border border-surface-border bg-surface-card/70 transition-transform active:scale-95 md:hidden"
+              className="flex h-10 w-10 touch-manipulation items-center justify-center rounded-full border border-surface-border bg-surface-card transition-transform active:scale-95 md:hidden"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                 {open ? <path d="M18 6L6 18M6 6l12 12" /> : <path d="M3 6h18M3 12h18M3 18h18" />}

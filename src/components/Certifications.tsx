@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useContent, resolveMediaUrl } from "../context/ContentContext";
 import { track } from "../lib/telemetry";
 import { useI18n } from "../i18n";
 import LangTitle from "./LangTitle";
-import { Reveal } from "./motion/Reveal";
+import AnimatedContent from "./motion/AnimatedContent";
 import { Lightbox } from "./ui/lightbox";
+import TargetCursor from "./ui/TargetCursor";
 import type { Certification } from "../data/certifications";
 
 const certImages = import.meta.glob("../assets/sertifikat_*.webp", {
@@ -27,6 +27,7 @@ export default function Certifications() {
   const { certifications } = useContent();
   const [category, setCategory] = useState("all");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const certsAreaRef = useRef<HTMLDivElement>(null);
 
   const categories = useMemo(() => {
     const present = new Set(certifications.map((c) => c.category).filter(Boolean));
@@ -52,8 +53,8 @@ export default function Certifications() {
   const activeImage = active ? certImage(active.image) : undefined;
 
   return (
-    <section id="certifications" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-      <Reveal>
+    <section id="certifications" className="mx-auto max-w-page px-4 py-14 sm:px-6 sm:py-20">
+      <AnimatedContent distance={50} duration={0.75} stagger={0.08}>
         <p className="font-mono text-xs uppercase tracking-[0.08em] text-text-muted">
           Certification &amp; Training
         </p>
@@ -63,41 +64,62 @@ export default function Certifications() {
         <p className="mt-3 max-w-2xl text-sm text-text-muted">
           {t("certs.subtitle")}
         </p>
-      </Reveal>
+      </AnimatedContent>
 
-      <div className="mt-8 flex flex-wrap gap-2 sm:mt-10" role="group" aria-label={t("certs.title")}>
-        {["all", ...categories].map((cat) => {
-          const selected = category === cat;
-          return (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setCategory(cat)}
-              aria-pressed={selected}
-              className={
-                selected
-                  ? "rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-contrast transition"
-                  : "rounded-full border border-surface-border bg-surface-card px-3.5 py-1.5 text-xs font-medium text-text-muted transition hover:border-primary hover:text-primary"
-              }
-            >
-              {cat === "all" ? t("certs.all") : cat}
-            </button>
-          );
-        })}
-      </div>
+      <div ref={certsAreaRef}>
+        <TargetCursor
+          container={certsAreaRef}
+          spinDuration={3.5}
+          hoverDuration={0.3}
+          size={35}
+          hideDefaultCursor
+          parallaxOn
+        />
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((c: Certification, i) => {
-          const image = certImage(c.image);
-          return (
-            <motion.article
-              key={`${c.title}-${i}`}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.4, delay: Math.min(i * 0.04, 0.24), ease: "easeOut" }}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-surface-border bg-surface-card transition hover:border-primary/50 hover:shadow-lg"
-            >
+        <AnimatedContent
+          distance={30}
+          duration={0.6}
+          delay={0.08}
+          className="mt-8 flex flex-wrap gap-2 sm:mt-10"
+          role="group"
+          aria-label={t("certs.title")}
+        >
+          {["all", ...categories].map((cat) => {
+            const selected = category === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCategory(cat)}
+                aria-pressed={selected}
+                className={
+                  selected
+                    ? "cursor-target rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-contrast transition"
+                    : "cursor-target rounded-full border border-surface-border bg-surface-card px-3.5 py-1.5 text-xs font-medium text-text-muted transition hover:border-primary hover:text-primary"
+                }
+              >
+                {cat === "all" ? t("certs.all") : cat}
+              </button>
+            );
+          })}
+        </AnimatedContent>
+
+        <AnimatedContent
+          key={category}
+          distance={55}
+          duration={0.7}
+          stagger={0.05}
+          trigger={category === "all" ? "scroll" : "mount"}
+          className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {visible.map((c: Certification, i) => {
+            const image = certImage(c.image);
+            return (
+              <article
+                key={`${c.title}-${i}`}
+                data-cursor-label={t("certs.view")}
+                className="cursor-target group flex flex-col overflow-hidden rounded-2xl border border-surface-border bg-surface-card transition hover:border-primary/50 hover:shadow-lg"
+              >
               <button
                 type="button"
                 onClick={() => {
@@ -146,9 +168,10 @@ export default function Certifications() {
                   )}
                 </div>
               </div>
-            </motion.article>
+            </article>
           );
         })}
+        </AnimatedContent>
       </div>
 
       <Lightbox

@@ -63,7 +63,7 @@ export default function MobileNav({
           <button
             onClick={onClose}
             aria-label={t("nav.openMenu")}
-            className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-surface-border bg-bg-base/80 backdrop-blur"
+            className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-surface-border bg-bg-base backdrop-blur"
           >
             <motion.svg
               width="16"
