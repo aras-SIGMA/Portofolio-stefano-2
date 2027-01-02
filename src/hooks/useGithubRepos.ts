@@ -61,18 +61,17 @@ export function useGithubRepos({ enabled = true }: { enabled?: boolean } = {}) {
           });
         }
 
-        // gabungkan: featured statis dulu, lalu sisanya dari API
-        const featured = fallbackProjects.filter((p) => p.featured);
-        const featuredNames = new Set(featured.map((p) => p.name.toLowerCase()));
-        const seen = new Set(featured.map((p) => p.repo));
+        // gabungkan: data kurasi statis (screenshot + platform lengkap) dulu, lalu repo tambahan
+        const names = new Set(fallbackProjects.map((p) => p.name.toLowerCase()));
+        const seen = new Set(fallbackProjects.map((p) => p.repo));
         const extra = mapped.filter((p) => {
-          if (featuredNames.has(p.name.toLowerCase()) || seen.has(p.repo)) return false;
+          if (names.has(p.name.toLowerCase()) || seen.has(p.repo)) return false;
           seen.add(p.repo);
           return true;
         });
 
         if (!cancelled) {
-          setProjects([...featured, ...extra]);
+          setProjects([...fallbackProjects, ...extra]);
           setLoading(false);
         }
       } catch {

@@ -75,8 +75,16 @@ const copy = Object.keys(id).map((key) => ({
 const write = (name, data) =>
   writeFileSync(resolve(outDir, name), JSON.stringify(data, null, 2) + "\n", "utf8");
 
+// Fallback statis memakai /screenshots/*; backend menyajikan file yang sama dari disk upload.
+const adminProjects = projects.map((p) => ({
+  ...p,
+  thumbnail: typeof p.thumbnail === "string" && p.thumbnail.startsWith("/screenshots/")
+    ? p.thumbnail.replace(/^\/screenshots\//, "/uploads/")
+    : p.thumbnail ?? null,
+}));
+
 write("profile.json", profile);
-write("projects.json", projects);
+write("projects.json", adminProjects);
 write("skills.json", skillGroups);
 write("certifications.json", certifications);
 write("copy.json", copy);

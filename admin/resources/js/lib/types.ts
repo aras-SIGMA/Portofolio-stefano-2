@@ -18,8 +18,13 @@ export type Project = {
     id: number;
     name: string;
     description: string | null;
+    problem: string | null;
+    solution: string | null;
+    result: string | null;
     language: string | null;
     demo: string | null;
+    download_url: string | null;
+    platform: 'web' | 'android' | 'desktop' | null;
     repo: string | null;
     featured: boolean;
     sort_order: number;

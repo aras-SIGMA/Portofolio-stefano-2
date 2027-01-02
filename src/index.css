@@ -26,6 +26,9 @@
   --font-mono: "JetBrains Mono", monospace;
   /* shadcn-style components use font-sans; keep it on the project body font */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Lebar kontainer halaman: 86rem (1376px) agar gap kanan-kiri ~50% lebih ringkas di desktop */
+  --container-page: 86rem;
 }
 
 /* Dark mode: 60% Obsidian #141416 canvas, 30% dark surfaces, 10% Denim Blue #1560BD accent */

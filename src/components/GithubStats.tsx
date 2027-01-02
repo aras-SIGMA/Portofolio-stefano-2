@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useContent } from "../context/ContentContext";
 import { useI18n } from "../i18n";
 import LangTitle from "./LangTitle";
-import { Reveal, RevealItem, RevealStagger } from "./motion/Reveal";
+import AnimatedContent from "./motion/AnimatedContent";
 import { useGithubActivity } from "../hooks/useGithubActivity";
 import ActivityHeatmap from "./ui/activity-heatmap";
 
@@ -43,19 +43,24 @@ export default function GithubStats() {
   ];
 
   return (
-    <section id="github" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-      <Reveal>
+    <section id="github" className="mx-auto max-w-page px-4 py-14 sm:px-6 sm:py-20">
+      <AnimatedContent distance={50} duration={0.75} stagger={0.08}>
         <p className="font-mono text-xs uppercase tracking-[0.08em] text-text-muted">
           GitHub
         </p>
         <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
           <LangTitle k="github.title" />
         </h2>
-      </Reveal>
+      </AnimatedContent>
 
-      <RevealStagger className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6 lg:grid-cols-4">
+      <AnimatedContent
+        distance={50}
+        duration={0.7}
+        stagger={0.07}
+        className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6 lg:grid-cols-4"
+      >
         {stats.map((item) => (
-          <RevealItem
+          <div
             key={item.label}
             className="rounded-2xl border border-surface-border bg-surface-card p-4 sm:p-6"
           >
@@ -65,11 +70,11 @@ export default function GithubStats() {
             <p className="mt-2 font-display text-2xl font-semibold sm:text-3xl">
               {item.value}
             </p>
-          </RevealItem>
+          </div>
         ))}
-      </RevealStagger>
+      </AnimatedContent>
 
-      <Reveal delay={0.2}>
+      <AnimatedContent distance={30} duration={0.65} delay={0.1}>
         <a
           href={profile.github}
           target="_blank"
@@ -79,9 +84,9 @@ export default function GithubStats() {
           <GithubIcon />
           github.com/{profile.username}
         </a>
-      </Reveal>
+      </AnimatedContent>
 
-      <Reveal delay={0.25} className="mt-6 sm:mt-8">
+      <AnimatedContent distance={55} duration={0.8} delay={0.12} className="mt-6 sm:mt-8">
         <div className="rounded-2xl border border-surface-border bg-surface-card p-4 sm:p-6">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="font-display text-base font-semibold">
@@ -100,7 +105,7 @@ export default function GithubStats() {
             defaultView="calendar"
           />
         </div>
-      </Reveal>
+      </AnimatedContent>
     </section>
   );
 }

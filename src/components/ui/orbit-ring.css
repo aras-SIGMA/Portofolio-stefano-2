@@ -1,0 +1,249 @@
+/* 3D Cylindrical Orbit Ring — menggunakan semantic tokens dari index.css (Light & Dark mode) */
+
+.orbit-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 44vw, 480px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  pointer-events: none;
+  perspective: 1800px;
+  perspective-origin: 50% 42%;
+}
+
+.orbit-world {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: scale(var(--orbit-scale, 1));
+}
+
+/* Portrait cutout transparan di tengah orbit (tanpa kotak/border, menyatu dengan 3D ring) */
+.orbit-portrait-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 580px;
+  height: 435px;
+  transform: translate(-50%, -44%) translateZ(0);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+
+.orbit-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+}
+
+/* Ring 3D miring mengelilingi portrait */
+.orbit-tilt {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(15deg) rotateZ(-3deg);
+}
+
+.orbit-spin,
+.orbit-pnl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+}
+
+.orbit-track {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text-main) 14%, transparent);
+  clip-path: inset(0 0 50% 0);
+}
+
+.orbit-slice {
+  position: absolute;
+  overflow: hidden;
+  backface-visibility: visible;
+  transition: opacity 0.45s ease;
+}
+
+.orbit-panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.orbit-panel.glass {
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--color-surface-card) 94%, var(--color-accent-soft)),
+    var(--color-surface-card) 48%,
+    var(--color-accent-soft)
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--color-surface-border),
+    inset 0 -12px 22px color-mix(in srgb, var(--color-text-main) 5%, transparent);
+}
+
+.orbit-panel.tile {
+  background: var(--color-surface-card) center / cover no-repeat;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-surface-border) 90%, transparent);
+}
+
+.orbit-panel.tonal {
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-soft),
+    color-mix(in srgb, var(--color-primary) 18%, var(--color-surface-card))
+  );
+  box-shadow: inset 0 0 0 1px var(--color-surface-border);
+}
+
+.orbit-panel .orbit-ct {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.35s ease;
+}
+
+/* Panel yang membelakangi kamera meredup halus menjadi bayangan tonal */
+.orbit-pnl.bk .orbit-panel .orbit-ct {
+  opacity: 0;
+}
+
+.orbit-pnl.bk .orbit-panel,
+.orbit-pnl.bk .orbit-panel.tile,
+.orbit-pnl.bk .orbit-panel.tonal {
+  background: color-mix(in srgb, var(--color-accent-soft) 85%, var(--color-bg-base)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-surface-border) 60%, transparent);
+}
+
+.orbit-panel .orbit-dot {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--color-primary) 14%, var(--color-accent-soft));
+  border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-surface-border));
+  color: var(--color-primary);
+}
+
+.orbit-panel .orbit-dot svg {
+  width: 13px;
+  height: 13px;
+}
+
+.orbit-panel b {
+  position: absolute;
+  left: 52px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text-main);
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.orbit-panel small {
+  position: absolute;
+  left: 52px;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* Animasi pendukung Hero (floating cards, connector pulse, rotating stamp, wave) */
+@keyframes hero-float-l {
+  0%,
+  100% {
+    transform: rotate(-5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-6deg) translateY(-8px);
+  }
+}
+
+@keyframes hero-float-r {
+  0%,
+  100% {
+    transform: rotate(6deg) translateY(0);
+  }
+  50% {
+    transform: rotate(7.2deg) translateY(-7px);
+  }
+}
+
+@keyframes hero-pulse-line {
+  0% {
+    stroke-dashoffset: 32;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    stroke-dashoffset: -340;
+    opacity: 0;
+  }
+}
+
+@keyframes hero-eq {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.42);
+  }
+}
+
+.hero-float-l {
+  animation: hero-float-l 6.4s ease-in-out infinite;
+}
+
+.hero-float-r {
+  animation: hero-float-r 7.2s ease-in-out infinite;
+}
+
+.hero-line-pulse {
+  stroke-dasharray: 28 520;
+  animation: hero-pulse-line 5.2s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+}
+
+.hero-line-pulse-delay {
+  animation-delay: 2.2s;
+}
+
+.hero-eq-bar {
+  animation: hero-eq 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float-l,
+  .hero-float-r,
+  .hero-line-pulse,
+  .hero-eq-bar {
+    animation: none !important;
+  }
+  .hero-line-pulse {
+    display: none;
+  }
+}

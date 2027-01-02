@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Project extends Model
 {
     protected $fillable = [
-        'name', 'description', 'language', 'demo', 'repo', 'featured', 'sort_order', 'thumbnail',
+        'name', 'description', 'problem', 'solution', 'result', 'language', 'demo', 'download_url', 'platform', 'repo', 'featured', 'sort_order', 'thumbnail',
     ];
 
     protected function casts(): array

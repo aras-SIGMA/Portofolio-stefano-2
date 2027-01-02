@@ -1,4 +1,5 @@
 import HalftoneWordmarkFooter from "./ui/halftone-wordmark-footer";
+import AnimatedContent from "./motion/AnimatedContent";
 import { useContent } from "../context/ContentContext";
 import { useI18n } from "../i18n";
 import { useIsDark } from "../hooks/useIsDark";
@@ -17,7 +18,7 @@ export default function Footer() {
     : { background: "#fafafa", ink: "#141416", warm: "#1560bd" };
 
   return (
-    <div className="w-full">
+    <AnimatedContent distance={40} duration={0.8} threshold={0.05} className="w-full">
       <HalftoneWordmarkFooter
         wordmark="stefano"
         label="Stefano — Portofolio"
@@ -52,6 +53,6 @@ export default function Footer() {
         dotGap={isMobile ? 8 : 6}
         grain={isMobile ? 0 : 0.5}
       />
-    </div>
+    </AnimatedContent>
   );
 }

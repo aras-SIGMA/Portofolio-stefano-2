@@ -43,9 +43,15 @@ class ContentSeeder extends Seeder
                 Project::query()->create([
                     'name' => $p['name'],
                     'description' => $p['description'] ?? null,
+                    'problem' => $p['problem'] ?? null,
+                    'solution' => $p['solution'] ?? null,
+                    'result' => $p['result'] ?? null,
                     'language' => $p['language'] ?? null,
                     'demo' => $p['demo'] ?? null,
+                    'download_url' => $p['download_url'] ?? null,
+                    'platform' => $p['platform'] ?? 'web',
                     'repo' => $p['repo'] ?? null,
+                    'thumbnail' => $p['thumbnail'] ?? null,
                     'featured' => (bool) ($p['featured'] ?? false),
                     'sort_order' => $i,
                 ]);
