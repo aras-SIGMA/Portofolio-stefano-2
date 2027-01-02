@@ -17,6 +17,9 @@ import { ImageInput } from '../components/ImageInput';
 type ProjectForm = {
     name: string;
     description: string;
+    problem: string;
+    solution: string;
+    result: string;
     language: string;
     demo: string;
     download_url: string;
@@ -30,6 +33,9 @@ type ProjectForm = {
 const emptyForm: ProjectForm = {
     name: '',
     description: '',
+    problem: '',
+    solution: '',
+    result: '',
     language: '',
     demo: '',
     download_url: '',
@@ -44,6 +50,9 @@ function toForm(p: Project): ProjectForm {
     return {
         name: p.name ?? '',
         description: p.description ?? '',
+        problem: p.problem ?? '',
+        solution: p.solution ?? '',
+        result: p.result ?? '',
         language: p.language ?? '',
         demo: p.demo ?? '',
         download_url: p.download_url ?? '',
@@ -229,6 +238,21 @@ export function Projects() {
                     <Field label="Deskripsi" htmlFor="project-description" error={errors.description?.[0]}>
                         <textarea id="project-description" rows={3} className={inputClass} value={form.description} onChange={(e) => set('description', e.target.value)} />
                     </Field>
+
+                    <div className="space-y-4 rounded-xl border border-ink-900/8 bg-surface p-4">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
+                            Studi kasus — Masalah → Dibangun → Hasil
+                        </p>
+                        <Field label="Masalah" htmlFor="project-problem" error={errors.problem?.[0]}>
+                            <textarea id="project-problem" rows={2} className={inputClass} value={form.problem} onChange={(e) => set('problem', e.target.value)} placeholder="Masalah nyata yang diatasi…" />
+                        </Field>
+                        <Field label="Dibangun / Solusi" htmlFor="project-solution" error={errors.solution?.[0]}>
+                            <textarea id="project-solution" rows={2} className={inputClass} value={form.solution} onChange={(e) => set('solution', e.target.value)} placeholder="Apa yang dibangun dan bagaimana…" />
+                        </Field>
+                        <Field label="Hasil" htmlFor="project-result" error={errors.result?.[0]}>
+                            <textarea id="project-result" rows={2} className={inputClass} value={form.result} onChange={(e) => set('result', e.target.value)} placeholder="Dampak atau hasil yang bisa dibuktikan…" />
+                        </Field>
+                    </div>
 
                     <div className="grid gap-5 sm:grid-cols-2">
                         <Field label="Bahasa / Tech" htmlFor="project-language" error={errors.language?.[0]}>

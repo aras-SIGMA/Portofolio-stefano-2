@@ -44,6 +44,9 @@ class ProjectController extends Controller
         return $request->validate([
             'name' => ['required', 'string', 'max:150'],
             'description' => ['nullable', 'string', 'max:2000'],
+            'problem' => ['nullable', 'string', 'max:1000'],
+            'solution' => ['nullable', 'string', 'max:1000'],
+            'result' => ['nullable', 'string', 'max:1000'],
             'language' => ['nullable', 'string', 'max:80'],
             'demo' => ['nullable', 'url:http,https', 'max:500'],
             'download_url' => ['nullable', 'url:http,https', 'max:500'],

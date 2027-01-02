@@ -84,6 +84,9 @@ function normalize(raw: unknown): NormalizedContent | null {
     return [{
       name,
       description: str(p.description) ?? "",
+      problem: str(p.problem),
+      solution: str(p.solution),
+      result: str(p.result),
       language: str(p.language) ?? "",
       demo: safeHttpUrl(p.demo),
       download_url: safeHttpUrl(p.download_url) ?? null,

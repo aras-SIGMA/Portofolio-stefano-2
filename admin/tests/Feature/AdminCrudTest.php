@@ -51,6 +51,9 @@ class AdminCrudTest extends TestCase
         $payload = [
             'name' => 'Project Baru',
             'description' => 'Deskripsi singkat.',
+            'problem' => 'Masalah yang diatasi.',
+            'solution' => 'Apa yang dibangun.',
+            'result' => 'Hasil yang dicapai.',
             'language' => 'TypeScript',
             'demo' => 'https://example.com',
             'download_url' => 'https://example.com/app.apk',
@@ -64,6 +67,9 @@ class AdminCrudTest extends TestCase
         $id = $this->postJson('/api/admin/projects', $payload)
             ->assertCreated()
             ->assertJsonPath('data.name', 'Project Baru')
+            ->assertJsonPath('data.problem', 'Masalah yang diatasi.')
+            ->assertJsonPath('data.solution', 'Apa yang dibangun.')
+            ->assertJsonPath('data.result', 'Hasil yang dicapai.')
             ->assertJsonPath('data.thumbnail', '/uploads/cleano.webp')
             ->json('data.id');
 
@@ -81,8 +87,9 @@ class AdminCrudTest extends TestCase
             'demo' => 'ftp://evil.test',
             'download_url' => 'javascript:alert(1)',
             'platform' => 'ios',
+            'problem' => str_repeat('a', 1001),
             'repo' => 'javascript:alert(1)',
-        ])->assertUnprocessable()->assertJsonValidationErrors(['name', 'demo', 'download_url', 'platform', 'repo']);
+        ])->assertUnprocessable()->assertJsonValidationErrors(['name', 'demo', 'download_url', 'platform', 'problem', 'repo']);
     }
 
     public function test_skill_groups_and_certifications_crud(): void
@@ -126,7 +133,7 @@ class AdminCrudTest extends TestCase
     {
         $entry = CopyEntry::query()->where('key', 'hero.badge')->firstOrFail();
 
-        $this->getJson('/api/admin/copy')->assertOk()->assertJsonCount(70, 'data');
+        $this->getJson('/api/admin/copy')->assertOk()->assertJsonCount(75, 'data');
 
         $this->putJson("/api/admin/copy/{$entry->id}", [
             'id_text' => 'Terbuka untuk Magang',

@@ -40,7 +40,12 @@ const id = {
 
   "projects.title": "Project & Karya",
   "projects.subtitle":
-    "Screenshot asli, deskripsi singkat, dan tautan langsung ke demo atau file instalasi.",
+    "Setiap project bercerita: masalah nyata, apa yang dibangun, dan hasilnya. Screenshot asli, tautan langsung ke demo atau file instalasi.",
+  "projects.story": "Masalah → Dibangun → Hasil",
+  "projects.problem": "Masalah",
+  "projects.solution": "Dibangun",
+  "projects.result": "Hasil",
+  "projects.viewCase": "Lihat studi kasus",
   "projects.featured": "Featured",
   "projects.demo": "Live Demo",
   "projects.download": "Download",
@@ -132,7 +137,12 @@ const en: Record<TKey, string> = {
 
   "projects.title": "Projects & Work",
   "projects.subtitle":
-    "Real screenshots, a short description, and direct links to the live demo or installer.",
+    "Every project tells a story: the real problem, what was built, and the outcome. Real screenshots and direct links to the live demo or installer.",
+  "projects.story": "Problem → Built → Outcome",
+  "projects.problem": "Problem",
+  "projects.solution": "Built",
+  "projects.result": "Outcome",
+  "projects.viewCase": "View case study",
   "projects.featured": "Featured",
   "projects.demo": "Live Demo",
   "projects.download": "Download",

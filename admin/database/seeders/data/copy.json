@@ -134,8 +134,38 @@
   {
     "key": "projects.subtitle",
     "group": "projects",
-    "id_text": "Screenshot asli, deskripsi singkat, dan tautan langsung ke demo atau file instalasi.",
-    "en_text": "Real screenshots, a short description, and direct links to the live demo or installer."
+    "id_text": "Setiap project bercerita: masalah nyata, apa yang dibangun, dan hasilnya. Screenshot asli, tautan langsung ke demo atau file instalasi.",
+    "en_text": "Every project tells a story: the real problem, what was built, and the outcome. Real screenshots and direct links to the live demo or installer."
+  },
+  {
+    "key": "projects.story",
+    "group": "projects",
+    "id_text": "Masalah → Dibangun → Hasil",
+    "en_text": "Problem → Built → Outcome"
+  },
+  {
+    "key": "projects.problem",
+    "group": "projects",
+    "id_text": "Masalah",
+    "en_text": "Problem"
+  },
+  {
+    "key": "projects.solution",
+    "group": "projects",
+    "id_text": "Dibangun",
+    "en_text": "Built"
+  },
+  {
+    "key": "projects.result",
+    "group": "projects",
+    "id_text": "Hasil",
+    "en_text": "Outcome"
+  },
+  {
+    "key": "projects.viewCase",
+    "group": "projects",
+    "id_text": "Lihat studi kasus",
+    "en_text": "View case study"
   },
   {
     "key": "projects.featured",
